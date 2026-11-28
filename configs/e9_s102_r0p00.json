@@ -33,8 +33,8 @@
   "dataset_manifest_sha256": "a4d7df7a7ec295dd4a7b8778dbf3e8ace7488b120f2ef486ca5a45eb2f7660e6",
   "processed_sha256": "b94f7bdba40a7cff4c63d546d793bd1819cbababcde35e218689118eca97f28c",
   "workload_manifest": "data/queries/ar1_s102_r0p00/workload.json",
-  "workload_manifest_sha256": "7df33ca6677af358635b4da97d0e24c40b96ada32811e2916ca37a8f7ed5fb92",
-  "workload_sha256": "84bbfcf887096021ebc41e496e49ba262a3b70d6bc8e87a1b4ff5ebcaba589a7",
+  "workload_manifest_sha256": "b5b74db26c5209605cb0295c740a7ccf402ec83bbe70f3c87f4d2fae7bdbe2e1",
+  "workload_sha256": "fc2623db3aebda0e781aee47d229f94a412970b97633e4aba58a965e9d337395",
   "query_ids": [
     1,
     2,

@@ -342,6 +342,19 @@ def publish_minimum_matrix(root: Path) -> list[dict[str, object]]:
                     )
                 )
             manifest_path = root / str(stored["manifest_path"])
+            compatible = {
+                "dataset_id": DATASET_ID,
+                "version": stored["version"],
+                "manifest_path": stored["manifest_path"],
+                "manifest_sha256": _sha256_file(manifest_path),
+                "processed_sha256": stored["processed_sha256"],
+                "point_count": int(values.shape[0]),
+                "role": "paired_search_store",
+                "queries": [
+                    {"query_id": query_id, "self_match_possible": False}
+                    for query_id in range(1, QUERY_COUNT + 1)
+                ],
+            }
             document = _base_document(
                 workload_id=workload_id,
                 purpose="extension",
@@ -358,7 +371,7 @@ def publish_minimum_matrix(root: Path) -> list[dict[str, object]]:
                 noise_ratio=0.0,
                 sampling=SAMPLING_EXPLICIT,
                 queries=[item for item, _payload in drafted],
-                compatible=[],
+                compatible=[compatible],
                 search_series_ids=None,
                 search_point_count=None,
                 notes=notes,

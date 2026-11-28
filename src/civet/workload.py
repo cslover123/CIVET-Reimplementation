@@ -942,6 +942,10 @@ def _check_compatible(
         if not isinstance(claimed, bool):
             raise ValueError("self_match_possible must be a boolean")
         item = by_id[query_id]
+        if item.get("generation") == "paired_ar1":
+            if claimed is not False:
+                raise ValueError(f"query {query_id}: paired_ar1 query is not a stored source window")
+            continue
         source = _take_window(
             source_store,
             int(item["source_series_id"]),

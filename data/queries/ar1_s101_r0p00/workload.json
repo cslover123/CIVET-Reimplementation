@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "workload_id": "ar1_s101_r0p00",
-  "workload_version": "d9e79cf732ffbf99",
+  "workload_version": "18800054f3ec83c7",
   "purpose": "extension",
   "mode": "paired_ar1",
   "dataset_id": "syn_ar1",
@@ -18,8 +18,8 @@
   "rng": "PCG64",
   "numpy_version": "1.26.4",
   "python_version": "3.11.9",
-  "generator_source_sha256": "f634c4a8a066894fb050e75f3d9e4495e9a8a0ec7b83b726729906b404985053",
-  "generator_git_commit": "96505de01cafc7e00123e9df540972a986b4bb61",
+  "generator_source_sha256": "15bc961ed685be548ca78966ded60fee4dc75b4fc14928c13747c3a169ad6fcc",
+  "generator_git_commit": "1634b710ff41bc549937db09b0db4c0f862c4051",
   "query_count": 10,
   "query_length": 48,
   "noise_ratio": 0.0,
@@ -198,8 +198,60 @@
       "generation": "paired_ar1"
     }
   ],
-  "workload_sha256": "a0841aeef260eff90f12511d1baf335d4ac1e11417ce815420befbf035eed17c",
-  "compatible_datasets": [],
+  "workload_sha256": "ce0ed10ad6fc7914b98bd387b7d8d94c2c7794cb0298c07e59b6cf9a5b2cdbd6",
+  "compatible_datasets": [
+    {
+      "dataset_id": "syn_ar1",
+      "version": "v1-a06086408c361fb5",
+      "manifest_path": "data/manifests/syn_ar1-v1-a06086408c361fb5.json",
+      "manifest_sha256": "838fdb21fe3b33f17346f3ac0e6d7c06fda28463736ab67effc201cb416fb79c",
+      "processed_sha256": "de914b1766f5182dd7cb152ea8e97609caa0ee6d8d9d3dea2a3622cb743275a1",
+      "point_count": 5000,
+      "role": "paired_search_store",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 7,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 8,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 9,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 10,
+          "self_match_possible": false
+        }
+      ]
+    }
+  ],
   "search_series_ids": null,
   "search_point_count": null,
   "notes": "EXT-001 paired AR(1). Data epsilon is PCG64(seed) of length burn_in+N, shared by every rho of that seed; the first burn_in points are discarded. Query epsilon is PCG64(seed+1000003), independent of the data stream, shared by the same query index across rho, with query_burn_in=0. No global z-normalization is applied. rho=0.0, seed=101, n=5000, burn_in=256, numpy=1.26.4. This is not the DATA-002 tiny AR(1) fixture and not a Core remolded workload.",

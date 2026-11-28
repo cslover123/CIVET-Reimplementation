@@ -102,6 +102,9 @@ def test_minimum_matrix_publishes_paired_queries(tmp_path: Path):
         assert low["queries"][0]["self_match_possible"] is False
         assert low["queries"][0]["generation"] == "paired_ar1"
         assert low["extension"]["query_burn_in"] == 0
+        assert len(low["compatible_datasets"]) == 1
+        assert low["compatible_datasets"][0]["role"] == "paired_search_store"
+        assert low["compatible_datasets"][0]["queries"][0]["self_match_possible"] is False
         assert low["queries"][0]["source_window_sha256"] == high["queries"][0]["source_window_sha256"]
         assert low["queries"][0]["query_sha256"] != high["queries"][0]["query_sha256"]
     again = publish_minimum_matrix(tmp_path)
