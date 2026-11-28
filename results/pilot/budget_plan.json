@@ -1,0 +1,680 @@
+{
+  "kind": "planning_projection",
+  "separated_from_measurements": true,
+  "linear_candidate_scaling": "planning approximation only; not a performance conclusion",
+  "formal_wall_clock_budget_s": 14400,
+  "e1_acceptance_runs": [
+    "20261128T083706Z_ec49c565_cd7b3dbc",
+    "20261128T083727Z_f4ec054d_055f3368",
+    "20261128T083749Z_e7829cf6_62d21b9b",
+    "20261128T083832Z_555e06f2_8e1b83ff"
+  ],
+  "e0_regression_run": "20261128T083610Z_c569dac9_b9910d6f",
+  "e0_phase21_regression_run": "20261128T092335Z_c569dac9_605bd046",
+  "candidate_counts": {
+    "1k": 31449,
+    "5k": 163449,
+    "32_48": 84337,
+    "32_96": 320905,
+    "20k": 658449,
+    "50k": 1648449,
+    "e0": 692
+  },
+  "scale_factors_from_5k": {
+    "32_48": 0.515983578975705,
+    "32_96": 1.9633341286884594,
+    "20k": 4.028467595396729,
+    "50k": 10.085402786190187
+  },
+  "e0_block_build_ms": 23.9223,
+  "configs": [
+    {
+      "label": "E2 SYN 5k",
+      "reserve": true,
+      "note": "K=1. No C scaling.",
+      "method_workers": 9,
+      "query_rows": 180,
+      "reference_workers": 1,
+      "reference_seconds": 9.663041799999998,
+      "reference_query_mean_ms": 384.30013999999994,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 1977.039,
+          "build_ms": 0.0,
+          "query_median_ms": 367.4317,
+          "seconds": 27.977019,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "envelope",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 2680.375,
+          "build_ms": 8654.2888,
+          "query_median_ms": 589.5744,
+          "seconds": 69.3784554,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 3796.5338,
+          "build_ms": 8295.1412,
+          "query_median_ms": 576.0369,
+          "seconds": 70.837239,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 177.8557552,
+      "persistence_seconds_allowance": 0.5
+    },
+    {
+      "label": "E2 GAP 5k",
+      "reserve": true,
+      "note": "K=1. No C scaling.",
+      "method_workers": 9,
+      "query_rows": 180,
+      "reference_workers": 1,
+      "reference_seconds": 9.4984128,
+      "reference_query_mean_ms": 374.41492,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 2010.1144,
+          "build_ms": 0.0,
+          "query_median_ms": 412.5705,
+          "seconds": 30.7845732,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "envelope",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 2795.297,
+          "build_ms": 7424.5664,
+          "query_median_ms": 496.672,
+          "seconds": 60.459910199999996,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 3980.506,
+          "build_ms": 7372.3623,
+          "query_median_ms": 531.686,
+          "seconds": 65.95976490000001,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 166.70266110000003,
+      "persistence_seconds_allowance": 0.5
+    },
+    {
+      "label": "E3 SYN 5k K=10",
+      "reserve": true,
+      "note": "K=10 is not separately measured. Zero-pruning evaluates every candidate, so K=1 query time is the planning stand-in.",
+      "method_workers": 6,
+      "query_rows": 120,
+      "reference_workers": 1,
+      "reference_seconds": 9.663041799999998,
+      "reference_query_mean_ms": 384.30013999999994,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 1977.039,
+          "build_ms": 0.0,
+          "query_median_ms": 367.4317,
+          "seconds": 27.977019,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 3796.5338,
+          "build_ms": 8295.1412,
+          "query_median_ms": 576.0369,
+          "seconds": 70.837239,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 108.4772998,
+      "persistence_seconds_allowance": 0.35000000000000003
+    },
+    {
+      "label": "E3 GAP 5k K=10",
+      "reserve": true,
+      "note": "Same K=10 stand-in.",
+      "method_workers": 6,
+      "query_rows": 120,
+      "reference_workers": 1,
+      "reference_seconds": 9.4984128,
+      "reference_query_mean_ms": 374.41492,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 2010.1144,
+          "build_ms": 0.0,
+          "query_median_ms": 412.5705,
+          "seconds": 30.7845732,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 3,
+          "queries": 20,
+          "warmup_ms": 3980.506,
+          "build_ms": 7372.3623,
+          "query_median_ms": 531.686,
+          "seconds": 65.95976490000001,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 106.2427509,
+      "persistence_seconds_allowance": 0.35000000000000003
+    },
+    {
+      "label": "E6 SYN 5k",
+      "reserve": true,
+      "note": "pair and block were not run at 5k.",
+      "method_workers": 10,
+      "query_rows": 100,
+      "reference_workers": 1,
+      "reference_seconds": 5.820040399999999,
+      "reference_query_mean_ms": 384.30013999999994,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 1977.039,
+          "build_ms": 0.0,
+          "query_median_ms": 367.4317,
+          "seconds": 11.302712,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "pair",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 1977.039,
+          "build_ms": 0.0,
+          "query_median_ms": 367.4317,
+          "seconds": 11.302712,
+          "basis": "exhaustive query and warmup; pair build treated as 0 from E0"
+        },
+        {
+          "method": "block",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 1977.039,
+          "build_ms": 5650.398862283237,
+          "query_median_ms": 367.4317,
+          "seconds": 22.60350972456647,
+          "basis": "E0 block build 23.9223 ms scaled linearly by C, then by the length-range factor; query uses exhaustive median"
+        },
+        {
+          "method": "envelope",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2680.375,
+          "build_ms": 8654.2888,
+          "query_median_ms": 589.5744,
+          "seconds": 34.460815600000004,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 3796.5338,
+          "build_ms": 8295.1412,
+          "query_median_ms": 576.0369,
+          "seconds": 35.704088,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 121.19387772456648,
+      "persistence_seconds_allowance": 0.55
+    },
+    {
+      "label": "E6 GAP 5k",
+      "reserve": true,
+      "note": "pair and block were not run at 5k.",
+      "method_workers": 10,
+      "query_rows": 100,
+      "reference_workers": 1,
+      "reference_seconds": 5.7542636,
+      "reference_query_mean_ms": 374.41492,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2010.1144,
+          "build_ms": 0.0,
+          "query_median_ms": 412.5705,
+          "seconds": 12.2716388,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "pair",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2010.1144,
+          "build_ms": 0.0,
+          "query_median_ms": 412.5705,
+          "seconds": 12.2716388,
+          "basis": "exhaustive query and warmup; pair build treated as 0 from E0"
+        },
+        {
+          "method": "block",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2010.1144,
+          "build_ms": 5650.398862283237,
+          "query_median_ms": 412.5705,
+          "seconds": 23.572436524566474,
+          "basis": "E0 block build 23.9223 ms scaled linearly by C, then by the length-range factor; query uses exhaustive median"
+        },
+        {
+          "method": "envelope",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2795.297,
+          "build_ms": 7424.5664,
+          "query_median_ms": 496.672,
+          "seconds": 30.3731668,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 3980.506,
+          "build_ms": 7372.3623,
+          "query_median_ms": 531.686,
+          "seconds": 33.339456600000005,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 117.58260112456648,
+      "persistence_seconds_allowance": 0.55
+    },
+    {
+      "label": "E9 calibration 2 rho x 1 seed",
+      "reserve": false,
+      "note": "Calibration only. Not the EXT-001 acceptance matrix. Two stores, each exhaustive plus block and envelope stand-ins from SYN 5k. USI is the optional add-on in ext001_protocol, not part of this minimum. AR(1) data is not generated.",
+      "method_workers": 6,
+      "query_rows": 60,
+      "reference_workers": 2,
+      "reference_seconds": 11.640080799999998,
+      "reference_query_mean_ms": 384.30013999999994,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "stores": 2,
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 1977.039,
+          "build_ms": 0.0,
+          "query_median_ms": 367.4317,
+          "seconds": 22.605424,
+          "basis": "planning stand-in: two stores times E1 SYN 5k exhaustive warmup and query median"
+        },
+        {
+          "method": "block",
+          "stores": 2,
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 1977.039,
+          "build_ms": 5650.398862283237,
+          "query_median_ms": 367.4317,
+          "seconds": 45.20701944913294,
+          "basis": "planning stand-in: E0 block build 23.9223 ms scaled by C=163449/692; query uses the exhaustive median. Not an AR(1) measurement."
+        },
+        {
+          "method": "envelope",
+          "stores": 2,
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2680.375,
+          "build_ms": 8654.2888,
+          "query_median_ms": 589.5744,
+          "seconds": 68.9216312,
+          "basis": "planning stand-in: two stores times E1 SYN 5k envelope warmup, build and query median"
+        }
+      ],
+      "seconds": 148.37415544913293,
+      "persistence_seconds_allowance": 0.35000000000000003
+    },
+    {
+      "label": "E4 SYN 1k",
+      "reserve": false,
+      "note": "Direct 1k measurement, 10 queries.",
+      "method_workers": 4,
+      "query_rows": 40,
+      "reference_workers": 1,
+      "reference_seconds": 3.0934112999999996,
+      "reference_query_mean_ms": 86.67447999999999,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2226.6665,
+          "build_ms": 0.0,
+          "query_median_ms": 77.75,
+          "seconds": 6.0083329999999995,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 3745.3645,
+          "build_ms": 1341.4484,
+          "query_median_ms": 103.853,
+          "seconds": 12.2506858,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 21.3524301,
+      "persistence_seconds_allowance": 0.25
+    },
+    {
+      "label": "E4 SYN 5k",
+      "reserve": false,
+      "note": "Direct 5k measurement. Matching E2 rows can be reused later and are not an independent repeat.",
+      "method_workers": 4,
+      "query_rows": 40,
+      "reference_workers": 1,
+      "reference_seconds": 5.820040399999999,
+      "reference_query_mean_ms": 384.30013999999994,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 1977.039,
+          "build_ms": 0.0,
+          "query_median_ms": 367.4317,
+          "seconds": 11.302712,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 3796.5338,
+          "build_ms": 8295.1412,
+          "query_median_ms": 576.0369,
+          "seconds": 35.704088,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 52.826840399999995,
+      "persistence_seconds_allowance": 0.25
+    },
+    {
+      "label": "E5 GAP [32,48]",
+      "reserve": false,
+      "note": "C-linear planning factor from the 5k [32,64] measurement. Not a performance result.",
+      "method_workers": 4,
+      "query_rows": 40,
+      "reference_workers": 1,
+      "reference_seconds": 3.9420339044350228,
+      "reference_query_mean_ms": 193.19195044350226,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2010.1144,
+          "build_ms": 0.0,
+          "query_median_ms": 212.8796031697961,
+          "seconds": 8.277820863395922,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 3980.506,
+          "build_ms": 3804.0178850595603,
+          "query_median_ms": 274.34124517127674,
+          "seconds": 21.055872673544656,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 33.2757274413756,
+      "persistence_seconds_allowance": 0.25
+    },
+    {
+      "label": "E5 GAP [32,64]",
+      "reserve": false,
+      "note": "Same range as E1. Overlapping E2 rows can be reused only with the original run and build ids.",
+      "method_workers": 4,
+      "query_rows": 40,
+      "reference_workers": 1,
+      "reference_seconds": 5.7542636,
+      "reference_query_mean_ms": 374.41492,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2010.1144,
+          "build_ms": 0.0,
+          "query_median_ms": 412.5705,
+          "seconds": 12.2716388,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 3980.506,
+          "build_ms": 7372.3623,
+          "query_median_ms": 531.686,
+          "seconds": 33.339456600000005,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 51.365359000000005,
+      "persistence_seconds_allowance": 0.25
+    },
+    {
+      "label": "E4 SYN 20k planning",
+      "reserve": false,
+      "note": "C-linear planning only. Include only after formal core and the reserved P0 budget remain.",
+      "method_workers": 4,
+      "query_rows": 40,
+      "reference_workers": 1,
+      "reference_seconds": 17.458445608964258,
+      "reference_query_mean_ms": 1548.1406608964262,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 1977.039,
+          "build_ms": 0.0,
+          "query_median_ms": 1480.1866969715322,
+          "seconds": 33.55781193943064,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 3796.5338,
+          "build_ms": 33416.70752344034,
+          "query_median_ms": 2320.545985402786,
+          "seconds": 120.83740235493639,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 171.8536599033313,
+      "persistence_seconds_allowance": 0.25
+    },
+    {
+      "label": "E4 SYN 50k deferred",
+      "reserve": false,
+      "note": "Stretch. Not reserved. Must not consume the report and video time.",
+      "method_workers": 4,
+      "query_rows": 40,
+      "reference_workers": 1,
+      "reference_seconds": 40.73525602689278,
+      "reference_query_mean_ms": 3875.8217026892785,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 1977.039,
+          "build_ms": 0.0,
+          "query_median_ms": 3705.6966909145967,
+          "seconds": 78.06801181829192,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 3796.5338,
+          "build_ms": 83659.84017032101,
+          "query_median_ms": 5809.564156208357,
+          "seconds": 291.1040310648092,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 409.90729890999387,
+      "persistence_seconds_allowance": 0.25
+    },
+    {
+      "label": "E5 GAP [32,96] deferred",
+      "reserve": false,
+      "note": "P1. Not reserved.",
+      "method_workers": 4,
+      "query_rows": 40,
+      "reference_workers": 1,
+      "reference_seconds": 9.361130307261591,
+      "reference_query_mean_ms": 735.1015907261592,
+      "methods": [
+        {
+          "method": "exhaustive",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 2010.1144,
+          "build_ms": 0.0,
+          "query_median_ms": 810.0137431400619,
+          "seconds": 20.22050366280124,
+          "basis": "E1 measured warmup, build and query median"
+        },
+        {
+          "method": "usi",
+          "repeats": 2,
+          "queries": 10,
+          "warmup_ms": 3980.506,
+          "build_ms": 14474.410512646145,
+          "query_median_ms": 1043.8772695458522,
+          "seconds": 57.787378416209336,
+          "basis": "E1 measured warmup, build and query median"
+        }
+      ],
+      "seconds": 87.36901238627216,
+      "persistence_seconds_allowance": 0.25
+    }
+  ],
+  "reserved_first": [
+    "E2 SYN 5k",
+    "E2 GAP 5k",
+    "E3 SYN 5k K=10",
+    "E3 GAP 5k K=10",
+    "E6 SYN 5k",
+    "E6 GAP 5k",
+    "EXT-001 minimum 2 rho x 3 seeds",
+    "E10 GAP K=5"
+  ],
+  "reserved_seconds": 1259.8691807165318,
+  "after_reserve": [
+    "E4 SYN 1k",
+    "E4 SYN 5k",
+    "E5 GAP [32,48]",
+    "E5 GAP [32,64]",
+    "E4 SYN 20k planning"
+  ],
+  "after_reserve_seconds": 330.6740168447069,
+  "deferred_not_reserved": [
+    "E4 SYN 50k deferred",
+    "E5 GAP [32,96] deferred"
+  ],
+  "remaining_after_reserved_and_later_s": 12809.456802438761,
+  "persistence_note": "E1 envelope worker wall clock matched warmup + build + query sum within about 0.02 s. Persistence allowance is 0.05 s per worker and is not added again on top of the component sum.",
+  "k10_note": "E3 does not rerun K=1. K=1 stays with E2 when identity and config match. K=25 is not planned.",
+  "formal_core": "NOT_STARTED",
+  "ext001_protocol": {
+    "rho_minimum": [
+      0.0,
+      0.95
+    ],
+    "rho_full_preferred": [
+      0.0,
+      0.7,
+      0.95
+    ],
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "n": 5000,
+    "burn_in": 256,
+    "queries_per_seed": 10,
+    "repeats": 2,
+    "k": 1,
+    "minimum_methods": [
+      "exhaustive",
+      "block",
+      "envelope"
+    ],
+    "usi_if_budget_allows": true,
+    "paired_innovations": true,
+    "independent_query_innovation_stream": true,
+    "not_the_data002_tiny_fixture": true,
+    "acceptance_stores": 6,
+    "acceptance_seconds_planning": 445.1224663473988,
+    "acceptance_with_usi_seconds_planning": 659.3469943473988,
+    "full_three_rho_with_usi_seconds_planning": 989.0204915210982,
+    "per_store_minimum_seconds_planning": 74.18707772456646,
+    "usi_addon_six_stores_seconds_planning": 214.224528,
+    "calibration_two_stores_seconds_planning": 148.37415544913293,
+    "measurement_basis": "SYN 5k E1 warmup, build and query medians. Block build is the E0 23.9223 ms value scaled by C. These are planning stand-ins, not AR(1) measurements."
+  },
+  "e10": {
+    "dataset": "gap_uci",
+    "n": 5000,
+    "k": 5,
+    "methods": [
+      "exhaustive",
+      "usi"
+    ],
+    "queries": 1,
+    "repeats": 1,
+    "seconds_planning": 16.69176852,
+    "note": "One real GAP-source query at K=5, with exhaustive verification. E2 K=1 rows are not the Top-K display. Query time is a K=1 stand-in because pruning is off."
+  },
+  "e9_correction": "2 rho x 1 seed is calibration only and is not reserved as the acceptance matrix."
+}

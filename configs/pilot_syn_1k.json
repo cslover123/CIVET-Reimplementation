@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "repeats": 1,
+  "threads": 1,
+  "query_timeout_s": 60,
+  "build_timeout_s": 300,
+  "worker_timeout_s": 1200,
+  "rss_soft_bytes": 4294967296,
+  "rss_hard_bytes": 6442450944,
+  "available_ram_min_bytes": 8589934592,
+  "available_ram_soft_bytes": 4294967296,
+  "available_ram_hard_bytes": 3221225472,
+  "candidate_cap": 2000000,
+  "disk_free_min_bytes": 10737418240,
+  "n_limit": null,
+  "extra_query_ids": [],
+  "experiment": "pilot_syn_1k",
+  "dataset_manifest": "data/manifests/syn_rw-v1-dbbca89f9e3e69d0.json",
+  "dataset_manifest_sha256": "1034b9a5e8ab23e44f63cc0a864a83576e8e671e76dd69d660d1e7e8a95abdf5",
+  "processed_sha256": "48812e92286b434dbcc8e8532dc95b990169a902c480f318cff645ba290d484f",
+  "workload_manifest": "data/queries/syn_pilot/workload.json",
+  "workload_manifest_sha256": "905c86001a948fa324c3155c926216bbed1a19d5dc7e64196a4ac4c93059d90a",
+  "workload_sha256": "80d1865191e8d50e7b6751951ac2f6e6c04b0f540cfa63b896cbe5cf4435c1e6",
+  "query_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "search_series_ids": null,
+  "lengths": {
+    "lo": 32,
+    "hi": 64
+  },
+  "index": {
+    "m": 8,
+    "W": 8,
+    "H": 8,
+    "ws": 4,
+    "sax_bits": 8,
+    "leaf_capacity": 64
+  },
+  "search": {
+    "k": [
+      1
+    ],
+    "max_visit": 5,
+    "certified_pruning": true,
+    "enhanced_filter": false
+  },
+  "methods": [
+    "exhaustive",
+    "pair",
+    "block",
+    "envelope",
+    "usi"
+  ],
+  "seed": 20261124,
+  "oracle_check": false
+}

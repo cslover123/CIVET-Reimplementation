@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "role": "template",
+  "test_fixture": false,
+  "git_commit": null,
+  "source_tree_sha256": null,
+  "lock_sha256": null,
+  "config_sha256": {},
+  "review_mode": null,
+  "independent_human_review": null,
+  "owner_scope_acceptance": null,
+  "human_review": null,
+  "scope_acceptance": null,
+  "api_experiment_freeze": null,
+  "known_deviations_accepted": null,
+  "runtime_certification": "PENDING",
+  "production_pruning": "DISABLED_UNCERTIFIED_ENVIRONMENT",
+  "no_paper_pruning_speedup_claim": null
+}

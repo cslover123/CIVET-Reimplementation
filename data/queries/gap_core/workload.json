@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "workload_id": "gap_core",
+  "workload_version": "6674566daa0116e8",
+  "purpose": "core",
+  "mode": "remolded",
+  "dataset_id": "gap_uci",
+  "source_dataset_version": "9f84b46ade8a-ee70a0a047a0",
+  "source_manifest_path": "data/manifests/gap_uci-9f84b46ade8a-ee70a0a047a0.json",
+  "source_manifest_sha256": "7c9167c4510b51ab562fa20fae23689840f2f4db6068cc34f15bbec353abe3cc",
+  "source_processed_sha256": "02074dd8395eae7bd936b8e1b9f228f06dbac919c559f609480a0009a746a4e2",
+  "source_length_range": [
+    32,
+    64
+  ],
+  "search_length_range": null,
+  "master_seed": 20261125,
+  "rng": "PCG64",
+  "numpy_version": "1.26.4",
+  "python_version": "3.11.9",
+  "generator_source_sha256": "89f8b6f8863327f20086a75f1b9cb09a417fb126f36fb8aa177f302521b5d92c",
+  "generator_git_commit": null,
+  "query_count": 20,
+  "query_length": 48,
+  "noise_ratio": 0.05,
+  "sampling": "uniform_without_replacement",
+  "rank_order": "series_id,length,start",
+  "construction": "scaled = Definition4(source_window, query_length); noise_std = noise_ratio * population_std(source_window); query = scaled when noise_std == 0, otherwise scaled + standard_normal(query_length) * noise_std",
+  "queries": [
+    {
+      "query_id": 1,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 277,
+      "source_length": 46,
+      "source_window_sha256": "d4dc9d9c07650dfe27fd04fd3a4da9f2db1c3e2ff521dc4ec4e5db5b248f1262",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.04015175119242653,
+      "noise_seed": 238559335871025212,
+      "query_path": "data/queries/gap_core/query_000001.npy",
+      "query_sha256": "2c05515575bbf3960393ce59606765653da3f7144973c870f8b6ad0d6d23b833",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 2,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3423,
+      "source_length": 43,
+      "source_window_sha256": "26cc016d315360d784ceed5d0b24b3f3859a85ba6e240b7f544d51125e77645a",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.002287156985013076,
+      "noise_seed": 7303996435152729240,
+      "query_path": "data/queries/gap_core/query_000002.npy",
+      "query_sha256": "5aab06d67ee8be6d12dde41b901d628f2d10c7ae3df9a9e8ff8b28d732b5364d",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 3,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 1264,
+      "source_length": 36,
+      "source_window_sha256": "e40092d5e734a0eb4301b94842d451deb4c128d5c6e7a31b725637d20e41495a",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.00668366524990888,
+      "noise_seed": 7235623273623007616,
+      "query_path": "data/queries/gap_core/query_000003.npy",
+      "query_sha256": "be1ed3b1724aa053360fed0e18b6c03e34db6bbfe3a13f9957c23c546370bda4",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 4,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 1108,
+      "source_length": 33,
+      "source_window_sha256": "e94f16d1344098079a21c98d4ee958d3c4a559f7c86511ee2e6dbe96a8c97899",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.014812172667668398,
+      "noise_seed": 735678726557316679,
+      "query_path": "data/queries/gap_core/query_000004.npy",
+      "query_sha256": "2339fb81c50972c9cacbc0492a5c163b571ad86fc9ce7fe992094cfd5e8a6b22",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 5,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3077,
+      "source_length": 60,
+      "source_window_sha256": "313327cc9f6ce1ff9992374ba17f898d7f975e8cc18ccc868d1e9d9abac82063",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.033604287548862966,
+      "noise_seed": 5165673455959742602,
+      "query_path": "data/queries/gap_core/query_000005.npy",
+      "query_sha256": "22f5a1746a6ed482bde5520751c3dd263c6319056fcc3e22ba9def8bdd3a353c",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 6,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 940,
+      "source_length": 42,
+      "source_window_sha256": "ce8718e50ca9aee5a88a6d8a8f63506d4de5414fa11d8838225a915e95d8fd70",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.0818005566347787,
+      "noise_seed": 80024361692829108,
+      "query_path": "data/queries/gap_core/query_000006.npy",
+      "query_sha256": "c09ae814cdbc1996d158f9877369bf36634af7030b3ec139db0d0130d024b176",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 7,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3719,
+      "source_length": 40,
+      "source_window_sha256": "5820f8be1fd8f0e7f684e5f33fe5c24d9f2a2fcf9c84a00a0328ec96eeb6bc43",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.05029665489622545,
+      "noise_seed": 6998650996171773185,
+      "query_path": "data/queries/gap_core/query_000007.npy",
+      "query_sha256": "08bc80ea8ca7e25cd077962b34fdef3d5a93a0e70fcabc61574b9b0e19b9a2e6",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 8,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2985,
+      "source_length": 54,
+      "source_window_sha256": "ca0e0fed94943f2a569b48caf234ec023211046511a2c922057aa3d9ce91419e",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.06759026814876899,
+      "noise_seed": 1013628755816486155,
+      "query_path": "data/queries/gap_core/query_000008.npy",
+      "query_sha256": "a7c1b4e0d4d0a1a37ea9d7a7e282f4bed57ba7066a8b55345232c063328c6409",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 9,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2856,
+      "source_length": 37,
+      "source_window_sha256": "b7f60a268cfd9f4d05972cc4c18ce061d25b063a0f0786b0e3ba48019d20852b",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.019863196105675076,
+      "noise_seed": 429947110731865394,
+      "query_path": "data/queries/gap_core/query_000009.npy",
+      "query_sha256": "d6fabc8337a856860ae48957c4ff4d97aea852a1cb485fe0887679dcc6fa0257",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 10,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2852,
+      "source_length": 39,
+      "source_window_sha256": "c19297d31feab8557534dd14375070f88ffcbbf4716e102a375dfc540b5c1ecf",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.019567059627987216,
+      "noise_seed": 3055688410437437707,
+      "query_path": "data/queries/gap_core/query_000010.npy",
+      "query_sha256": "c7027c87f19b70494af9134905ada712b20a3a06abc3799704f5f4c0350dbf1b",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 11,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2993,
+      "source_length": 38,
+      "source_window_sha256": "61b14bda1abb2936149fa59fefcc5647a25864a45386bf0428989accd18c1d64",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.06956187489608205,
+      "noise_seed": 9094166432641412370,
+      "query_path": "data/queries/gap_core/query_000011.npy",
+      "query_sha256": "004598a7d55762730323f566a334de423c1aa1faf95acc9b2b946e465bbe238d",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 12,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 1911,
+      "source_length": 32,
+      "source_window_sha256": "bff455304573b8d28830096872f9fb23fce3b9e53927b963ae6acc866e72e22f",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.002069455600967318,
+      "noise_seed": 7482095265508854112,
+      "query_path": "data/queries/gap_core/query_000012.npy",
+      "query_sha256": "8c9f025ee8246b2efba12fc276ee3ec341595670b4c50896a827a9836da1f724",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 13,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3390,
+      "source_length": 44,
+      "source_window_sha256": "0601f2251ce4abcf05e064b314185fcbafacb9f7c42849001bc3a16cb9313473",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.0019877309627223923,
+      "noise_seed": 3073754866239119300,
+      "query_path": "data/queries/gap_core/query_000013.npy",
+      "query_sha256": "808e3d17d1a806e93ead98f38d36230181ee436887b0088f320d6d1e3a09f451",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 14,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2374,
+      "source_length": 48,
+      "source_window_sha256": "4c71fae7b7ab1afa8e66e461301bd3be949b6a99a3ea8abe5097f43e09c2d42b",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.04755446872439774,
+      "noise_seed": 4158145137656140265,
+      "query_path": "data/queries/gap_core/query_000014.npy",
+      "query_sha256": "15b61345d67cea53bd3089ff66aebe27c1b98f5d60622efa20a37f317af0d893",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 15,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 531,
+      "source_length": 49,
+      "source_window_sha256": "f12cb54eeded21134829e4c8b3f7ad8ea3e6e414d9f617b94448f90521dde2c6",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.04575869572080413,
+      "noise_seed": 3614033893724510764,
+      "query_path": "data/queries/gap_core/query_000015.npy",
+      "query_sha256": "64de8a61ed94e77d2da50fcd007f70def12cb88ef95efc8eece677f68bb38fac",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 16,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 4429,
+      "source_length": 57,
+      "source_window_sha256": "8f63f6d47185d3f041802bfe33d61ceb276a1396d5b4ebcb73c796a4a58f20ce",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.02685341041598868,
+      "noise_seed": 5907674839636068446,
+      "query_path": "data/queries/gap_core/query_000016.npy",
+      "query_sha256": "6a75908740b0bee55d1cef60e90daa7691e86602398c94b5919fb1bde1770a4e",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 17,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2348,
+      "source_length": 44,
+      "source_window_sha256": "f74dd47562cd3f4686473c6cadc10c0009614e18a713e15f006716c14364e157",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.05281051985382651,
+      "noise_seed": 3402848527081859592,
+      "query_path": "data/queries/gap_core/query_000017.npy",
+      "query_sha256": "10703184fed165f913497591377c68ac8474c60eed06e0ced083957894ab34d6",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 18,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3626,
+      "source_length": 57,
+      "source_window_sha256": "cf2d8723482ca4eeb1db536c7925bbacf2486fa3de48d767ef6f65a329a46e34",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.0032356794374560644,
+      "noise_seed": 7499991916589857344,
+      "query_path": "data/queries/gap_core/query_000018.npy",
+      "query_sha256": "d00be84d074bb9f7b7b2241cd4bd2ba584a926a48cbbfa79dc700c52237c957e",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 19,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2736,
+      "source_length": 52,
+      "source_window_sha256": "7e5d6844b51bf048542b9323d8ec47cf0498de84ed4ab3509de17ecb99fc6b32",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.006606273634308599,
+      "noise_seed": 2611334147247786470,
+      "query_path": "data/queries/gap_core/query_000019.npy",
+      "query_sha256": "6c7ddb57ed1ae564bab20904bc82d6f848d4ac8e380e8eb992471d936d7ff8d6",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 20,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3042,
+      "source_length": 37,
+      "source_window_sha256": "f289ac363429bb41b72da33188c76bb1dcb6f9fe954655586d9b0f8116744dd3",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.031661268746551265,
+      "noise_seed": 7725051485724230589,
+      "query_path": "data/queries/gap_core/query_000020.npy",
+      "query_sha256": "6d1a3cb5ca1c5960f22a266fb9e07a0526bfca662b1761ad9a44127e60f2d2c1",
+      "self_match_possible": true
+    }
+  ],
+  "workload_sha256": "8437cdbfeca20c6008f1514e213bdd86405b9091b259efcb781cc05151a0e004",
+  "compatible_datasets": [
+    {
+      "dataset_id": "gap_uci",
+      "version": "9f84b46ade8a-ee70a0a047a0",
+      "manifest_path": "data/manifests/gap_uci-9f84b46ade8a-ee70a0a047a0.json",
+      "manifest_sha256": "7c9167c4510b51ab562fa20fae23689840f2f4db6068cc34f15bbec353abe3cc",
+      "processed_sha256": "02074dd8395eae7bd936b8e1b9f228f06dbac919c559f609480a0009a746a4e2",
+      "point_count": 5000,
+      "role": "source",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 7,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 8,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 9,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 10,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 11,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 12,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 13,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 14,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 15,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 16,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 17,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 18,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 19,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 20,
+          "self_match_possible": true
+        }
+      ]
+    },
+    {
+      "dataset_id": "gap_uci",
+      "version": "9f84b46ade8a-a729d5208e3a",
+      "manifest_path": "data/manifests/gap_uci-9f84b46ade8a-a729d5208e3a.json",
+      "manifest_sha256": "b7f56b65e32a1e84a9007719777bb7a94ddaed441782eed28f97a3528debd93e",
+      "processed_sha256": "c89126cc9a8b683c79bf7c6e84a6bc1d42b158398eace00d4ccb41be66e8a9d4",
+      "point_count": 1000,
+      "role": "scale_target",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 7,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 8,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 9,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 10,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 11,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 12,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 13,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 14,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 15,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 16,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 17,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 18,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 19,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 20,
+          "self_match_possible": false
+        }
+      ]
+    },
+    {
+      "dataset_id": "gap_uci",
+      "version": "9f84b46ade8a-8d6bc99b8ba5",
+      "manifest_path": "data/manifests/gap_uci-9f84b46ade8a-8d6bc99b8ba5.json",
+      "manifest_sha256": "03eae5c00a10fc0aa30a30018c895347a91309db8b383ba21cc1b9966803ec70",
+      "processed_sha256": "5438f0c94ebe0889141097ab712a0b45317f29abfa67eb6e46601066c59feb48",
+      "point_count": 20000,
+      "role": "scale_target",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 7,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 8,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 9,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 10,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 11,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 12,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 13,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 14,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 15,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 16,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 17,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 18,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 19,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 20,
+          "self_match_possible": true
+        }
+      ]
+    },
+    {
+      "dataset_id": "gap_uci",
+      "version": "9f84b46ade8a-c4ff66779994",
+      "manifest_path": "data/manifests/gap_uci-9f84b46ade8a-c4ff66779994.json",
+      "manifest_sha256": "7c5704f7458e1c2e9d1998b09e4b3f411b397d4c6cc662bbdf12d6d74f083de0",
+      "processed_sha256": "cbc9b1771590af5c83e678ffdfc497a76cb2b8c6aa273091f289c59e4d169efa",
+      "point_count": 50000,
+      "role": "scale_target",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 7,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 8,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 9,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 10,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 11,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 12,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 13,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 14,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 15,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 16,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 17,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 18,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 19,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 20,
+          "self_match_possible": true
+        }
+      ]
+    }
+  ],
+  "search_series_ids": null,
+  "search_point_count": null,
+  "notes": "purpose=core. Sampled uniformly without replacement in series_id, length, start order. The source window is provenance, not a guaranteed Top-1. Pilot and core use different master seeds. A 1k target keeps its own dataset version; a missing source window there does not make the query illegal."
+}

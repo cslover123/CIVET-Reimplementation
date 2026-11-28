@@ -1,0 +1,30 @@
+# CIVET dependency lock
+# Date: 2026-11-26
+# Python: 3.11.9 (tags/v3.11.9:de54cf5, MSC v.1938 64 bit AMD64)
+# Command: .\.venv\Scripts\python.exe -m pip freeze --exclude civet
+# Index observed during install: https://mirrors.aliyun.com/pypi/simple/
+# Direct pins stay in pyproject.toml. This file adds the resolved transitive set.
+# The local editable package civet==0.0.1 is omitted because its path is machine-specific.
+# Do not edit versions by hand. A version change needs human approval and a new freeze.
+attrs==26.1.0
+colorama==0.4.6
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.68.0
+hypothesis==6.112.0
+iniconfig==2.3.1
+kiwisolver==1.5.1
+llvmlite==0.43.0
+matplotlib==3.9.2
+numba==0.60.0
+numpy==1.26.4
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+psutil==6.0.0
+pyparsing==3.3.3
+pytest==8.3.3
+python-dateutil==4.0.0
+scipy==1.13.1
+sortedcontainers==2.4.0
+tzdata==2026.6

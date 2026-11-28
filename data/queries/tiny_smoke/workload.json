@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "workload_id": "tiny_smoke",
+  "workload_version": "2d0b575244e8307f",
+  "purpose": "smoke",
+  "mode": "fixed",
+  "dataset_id": "tiny_correctness",
+  "source_dataset_version": "v1-6317dc63da721bdc",
+  "source_manifest_path": "data/manifests/tiny_correctness-v1-6317dc63da721bdc.json",
+  "source_manifest_sha256": "7dfcdece0a53bf3b5be94d71340d10c1684537dec99d66923ad57d13b184bea3",
+  "source_processed_sha256": "0feb72d45a7af57bf52e7c31d7d4b42ffe1d587ee40ced5c84297f67cb33f903",
+  "source_length_range": null,
+  "search_length_range": [
+    3,
+    9
+  ],
+  "master_seed": null,
+  "rng": "none",
+  "numpy_version": "1.26.4",
+  "python_version": "3.11.9",
+  "generator_source_sha256": "89f8b6f8863327f20086a75f1b9cb09a417fb126f36fb8aa177f302521b5d92c",
+  "generator_git_commit": null,
+  "query_count": 6,
+  "query_length": null,
+  "noise_ratio": null,
+  "sampling": "explicit",
+  "rank_order": "explicit",
+  "construction": "scaled = Definition4(source_window, query_length); noise_std = noise_ratio * population_std(source_window); query = scaled when noise_std == 0, otherwise scaled + standard_normal(query_length) * noise_std",
+  "queries": [
+    {
+      "query_id": 1,
+      "role": "constant",
+      "e0": true,
+      "source_series_id": 1,
+      "source_start": 0,
+      "source_length": 4,
+      "source_window_sha256": "c914e8188e43fff1c96e25283e15b252af0d9f39b469f2d1518915802c756d18",
+      "query_length": 4,
+      "noise_ratio": 0.0,
+      "noise_std": 0.0,
+      "noise_seed": null,
+      "query_path": "data/queries/tiny_smoke/query_000001.npy",
+      "query_sha256": "9ea5025cdac62ede1358dbf313b35feaeb67a687d001aca9005d886a2934c32b",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 2,
+      "role": "nondivisible",
+      "e0": true,
+      "source_series_id": 20,
+      "source_start": 0,
+      "source_length": 8,
+      "source_window_sha256": "f1308f8414ce699fd0e265514694a477adc383a2281bd8bc333308fb91974416",
+      "query_length": 5,
+      "noise_ratio": 0.0,
+      "noise_std": 0.0,
+      "noise_seed": null,
+      "query_path": "data/queries/tiny_smoke/query_000002.npy",
+      "query_sha256": "2158ea7813c51506036645059ff1116fb02bc41d112de81645269b2d6dc9180b",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 3,
+      "role": "shorter-than-range",
+      "e0": true,
+      "source_series_id": 12,
+      "source_start": 0,
+      "source_length": 2,
+      "source_window_sha256": "fc62429c3e69001d65972cdeb94fb9aa18a7d9c16bc449e1e474e7e41bb95a7d",
+      "query_length": 2,
+      "noise_ratio": 0.0,
+      "noise_std": 0.0,
+      "noise_seed": null,
+      "query_path": "data/queries/tiny_smoke/query_000003.npy",
+      "query_sha256": "f8e9076998b78178dd76b3d4c28a9eaa1969be3320f51fc20f389114ff5248b6",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 4,
+      "role": "longer-than-range",
+      "e0": true,
+      "source_series_id": 4,
+      "source_start": 0,
+      "source_length": 16,
+      "source_window_sha256": "edb64a28ca3434680ac2e60f19a650660d09b83933df997e748a8f882cbef9fa",
+      "query_length": 16,
+      "noise_ratio": 0.0,
+      "noise_std": 0.0,
+      "noise_seed": null,
+      "query_path": "data/queries/tiny_smoke/query_000004.npy",
+      "query_sha256": "50f4ed82793390a87088300cf681caf82c8759b8a7f1b1ecb129726c5517574f",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 5,
+      "role": "motif",
+      "e0": true,
+      "source_series_id": 20,
+      "source_start": 0,
+      "source_length": 8,
+      "source_window_sha256": "f1308f8414ce699fd0e265514694a477adc383a2281bd8bc333308fb91974416",
+      "query_length": 8,
+      "noise_ratio": 0.0,
+      "noise_std": 0.0,
+      "noise_seed": null,
+      "query_path": "data/queries/tiny_smoke/query_000005.npy",
+      "query_sha256": "acf09e82b9f8dc3f2cd191a41f3618b678f42ecea3f4dab219faa909dea1082e",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 6,
+      "role": "length-47",
+      "e0": false,
+      "source_series_id": 4,
+      "source_start": 0,
+      "source_length": 32,
+      "source_window_sha256": "ad953279160a6ed9a25fec4deb1ab3e9373d1393b2b5fe4c7d53b9cac712f120",
+      "query_length": 47,
+      "noise_ratio": 0.0,
+      "noise_std": 0.0,
+      "noise_seed": null,
+      "query_path": "data/queries/tiny_smoke/query_000006.npy",
+      "query_sha256": "4a4094c090495737567dea5db56496063e02d6b87ef13582832dc10426c063a7",
+      "self_match_possible": true
+    }
+  ],
+  "workload_sha256": "a13912a8f0f87debad86289b0cb6a2034ca09873352a38a9cd80903e703c1544",
+  "compatible_datasets": [
+    {
+      "dataset_id": "tiny_correctness",
+      "version": "v1-6317dc63da721bdc",
+      "manifest_path": "data/manifests/tiny_correctness-v1-6317dc63da721bdc.json",
+      "manifest_sha256": "7dfcdece0a53bf3b5be94d71340d10c1684537dec99d66923ad57d13b184bea3",
+      "processed_sha256": "0feb72d45a7af57bf52e7c31d7d4b42ffe1d587ee40ced5c84297f67cb33f903",
+      "point_count": 1029,
+      "role": "source",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": true
+        }
+      ]
+    }
+  ],
+  "search_series_ids": [
+    1,
+    4,
+    12,
+    13,
+    20
+  ],
+  "search_point_count": 120,
+  "notes": "E0 uses the five queries with e0=true on series 1, 4, 12, 13, and 20. Their stored lengths sum to 120, which is at most 128. The length-47 query is a correctness fixture and is not part of the E0 timing set or any core workload. Queries are explicit, not a uniform sample. Source windows outside LengthRange(3, 9) remain legal."
+}

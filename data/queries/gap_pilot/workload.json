@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "workload_id": "gap_pilot",
+  "workload_version": "1a8ff68c877a9de1",
+  "purpose": "pilot",
+  "mode": "remolded",
+  "dataset_id": "gap_uci",
+  "source_dataset_version": "9f84b46ade8a-a729d5208e3a",
+  "source_manifest_path": "data/manifests/gap_uci-9f84b46ade8a-a729d5208e3a.json",
+  "source_manifest_sha256": "b7f56b65e32a1e84a9007719777bb7a94ddaed441782eed28f97a3528debd93e",
+  "source_processed_sha256": "c89126cc9a8b683c79bf7c6e84a6bc1d42b158398eace00d4ccb41be66e8a9d4",
+  "source_length_range": [
+    32,
+    64
+  ],
+  "search_length_range": null,
+  "master_seed": 20261124,
+  "rng": "PCG64",
+  "numpy_version": "1.26.4",
+  "python_version": "3.11.9",
+  "generator_source_sha256": "89f8b6f8863327f20086a75f1b9cb09a417fb126f36fb8aa177f302521b5d92c",
+  "generator_git_commit": null,
+  "query_count": 5,
+  "query_length": 48,
+  "noise_ratio": 0.05,
+  "sampling": "uniform_without_replacement",
+  "rank_order": "series_id,length,start",
+  "construction": "scaled = Definition4(source_window, query_length); noise_std = noise_ratio * population_std(source_window); query = scaled when noise_std == 0, otherwise scaled + standard_normal(query_length) * noise_std",
+  "queries": [
+    {
+      "query_id": 1,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 65,
+      "source_length": 39,
+      "source_window_sha256": "4be414fcf48f3baf5e06b392b012756662e9f3fe2acb67cb422a5ab1f1a32d5c",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.043506119786860024,
+      "noise_seed": 3173717268151267236,
+      "query_path": "data/queries/gap_pilot/query_000001.npy",
+      "query_sha256": "e253fd84c21aa1b2076814392b3c865e4ba0f8256060d7d02869d96fc9777a10",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 2,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 639,
+      "source_length": 63,
+      "source_window_sha256": "39cf09cef75b957be39fde1d97bb04577a912a59c71d9902b112398bbfda32a1",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.05148656156384817,
+      "noise_seed": 5302320351640540787,
+      "query_path": "data/queries/gap_pilot/query_000002.npy",
+      "query_sha256": "cc06b09f56dc0afc477b65b14eb4856ffb2d660926358d8a5887fe0518aa1a63",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 3,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 599,
+      "source_length": 36,
+      "source_window_sha256": "39a01bf1f2332ca6edcf40b57b41e6ac5934d7280129868a99b3f3e9159c0d02",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.04423636315993082,
+      "noise_seed": 6865941604548191130,
+      "query_path": "data/queries/gap_pilot/query_000003.npy",
+      "query_sha256": "6f5e57fc34c290e9dc9fe26a77ca7154cbec768300fd0a0eca9c7a3fd9d0800d",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 4,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 713,
+      "source_length": 63,
+      "source_window_sha256": "885e8c27048c63da6b3d29adb99a9e86e6a6041979c0457090c5b7f94f70298e",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.041538662214300935,
+      "noise_seed": 7327879566433628282,
+      "query_path": "data/queries/gap_pilot/query_000004.npy",
+      "query_sha256": "d63d58af27acf264e0a92e8765556ffd5015c0c5f16e837aab591e61f2ac7ba0",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 5,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 514,
+      "source_length": 49,
+      "source_window_sha256": "921ac713e9cfbb0b00d1c8f58fffbc8fb47bc18e24a2d23d04a8752bfa152bb2",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.04580110242039794,
+      "noise_seed": 3864359168970792613,
+      "query_path": "data/queries/gap_pilot/query_000005.npy",
+      "query_sha256": "0ce8754d957dfe570d6c2608cacefeb7b29105bc64a9ed0e094433bf271b8868",
+      "self_match_possible": true
+    }
+  ],
+  "workload_sha256": "b6434742fb3f35e4a98a0017d6b66f43f0acb489cfde32f8fbdc114cf84d7b0c",
+  "compatible_datasets": [
+    {
+      "dataset_id": "gap_uci",
+      "version": "9f84b46ade8a-a729d5208e3a",
+      "manifest_path": "data/manifests/gap_uci-9f84b46ade8a-a729d5208e3a.json",
+      "manifest_sha256": "b7f56b65e32a1e84a9007719777bb7a94ddaed441782eed28f97a3528debd93e",
+      "processed_sha256": "c89126cc9a8b683c79bf7c6e84a6bc1d42b158398eace00d4ccb41be66e8a9d4",
+      "point_count": 1000,
+      "role": "source",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        }
+      ]
+    },
+    {
+      "dataset_id": "gap_uci",
+      "version": "9f84b46ade8a-ee70a0a047a0",
+      "manifest_path": "data/manifests/gap_uci-9f84b46ade8a-ee70a0a047a0.json",
+      "manifest_sha256": "7c9167c4510b51ab562fa20fae23689840f2f4db6068cc34f15bbec353abe3cc",
+      "processed_sha256": "02074dd8395eae7bd936b8e1b9f228f06dbac919c559f609480a0009a746a4e2",
+      "point_count": 5000,
+      "role": "scale_target",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        }
+      ]
+    },
+    {
+      "dataset_id": "gap_uci",
+      "version": "9f84b46ade8a-8d6bc99b8ba5",
+      "manifest_path": "data/manifests/gap_uci-9f84b46ade8a-8d6bc99b8ba5.json",
+      "manifest_sha256": "03eae5c00a10fc0aa30a30018c895347a91309db8b383ba21cc1b9966803ec70",
+      "processed_sha256": "5438f0c94ebe0889141097ab712a0b45317f29abfa67eb6e46601066c59feb48",
+      "point_count": 20000,
+      "role": "scale_target",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        }
+      ]
+    },
+    {
+      "dataset_id": "gap_uci",
+      "version": "9f84b46ade8a-c4ff66779994",
+      "manifest_path": "data/manifests/gap_uci-9f84b46ade8a-c4ff66779994.json",
+      "manifest_sha256": "7c5704f7458e1c2e9d1998b09e4b3f411b397d4c6cc662bbdf12d6d74f083de0",
+      "processed_sha256": "cbc9b1771590af5c83e678ffdfc497a76cb2b8c6aa273091f289c59e4d169efa",
+      "point_count": 50000,
+      "role": "scale_target",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        }
+      ]
+    }
+  ],
+  "search_series_ids": null,
+  "search_point_count": null,
+  "notes": "purpose=pilot. Sampled uniformly without replacement in series_id, length, start order. The source window is provenance, not a guaranteed Top-1. Pilot and core use different master seeds. A 1k target keeps its own dataset version; a missing source window there does not make the query illegal."
+}

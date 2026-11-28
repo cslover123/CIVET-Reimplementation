@@ -1,0 +1,30 @@
+{
+  "dataset_id": "gap_uci",
+  "version": "9f84b46ade8a-ee70a0a047a0",
+  "source_url": "https://archive.ics.uci.edu/static/public/235/individual%2Bhousehold%2Belectric%2Bpower%2Bconsumption.zip",
+  "source_citation": "Hebrail, G., & Berard, A. Individual Household Electric Power Consumption. UCI Machine Learning Repository.",
+  "license": "CC BY 4.0",
+  "download_utc": "2026-11-28T01:23:21Z",
+  "raw_sha256": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff",
+  "processed_sha256": "02074dd8395eae7bd936b8e1b9f228f06dbac919c559f609480a0009a746a4e2",
+  "parser_git_commit": null,
+  "channel": "Global_active_power",
+  "units": "kW",
+  "sampling_interval": "60s",
+  "transform": "source order; end-segment-drop-value; reject-duplicate-and-reversal-end-segment; interval=60s; no interpolation",
+  "series": [
+    {
+      "series_id": 1,
+      "path": "data/processed/gap_uci/9f84b46ade8a-ee70a0a047a0/series_000001.npy",
+      "n": 5000,
+      "start_time": "16/12/2006 17:24:00",
+      "end_time": "20/12/2006 04:43:00",
+      "sha256": "476454c4af87d31195c670cecfe67945c506669f4464ba46699cd2eee575fd20"
+    }
+  ],
+  "total_points": 5000,
+  "missing_rows": 0,
+  "split_count": 0,
+  "seed": null,
+  "notes": "gap_uci chronological prefix of Global_active_power (kW). DOI https://doi.org/10.24432/C58K54. Landing page https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption. raw_sha256 is locally computed; publisher-provided checksum: none. acquisition=downloaded. requested_max_points=5000. valid_points_selected=5000. complete=true. statistics_scope=chronological_prefix. This is not the paper GAP 10M file, not a pointwise copy of the paper data, and not a reproduced large-scale experiment. No interpolation, fill, global z-normalization, or cross-segment concatenation. split_count counts segment closures caused by a missing measurement, invalid row, duplicate timestamp, reversed timestamp, or non-interval gap while selecting this prefix. Truncation at max_points and EOF do not count. missing_rows counts only missing or non-finite target measurements. timestamp_gap_events counts accepted points whose timestamp is not exactly one sampling interval after the previous accepted timestamp. missing_rows=0. invalid_rows=0. timestamp_gap_events=0. duplicate_rows=0. out_of_order_rows=0. Audit sidecar: data/processed/gap_uci/9f84b46ade8a-ee70a0a047a0/segment_audit.json."
+}

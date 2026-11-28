@@ -1,0 +1,30 @@
+{
+  "dataset_id": "syn_rw",
+  "version": "v1-0d2f9b8222177560",
+  "source_url": null,
+  "source_citation": null,
+  "license": null,
+  "download_utc": null,
+  "raw_sha256": null,
+  "processed_sha256": "50c43f84ff4186af79e43b5670f93ada9cacd698ab36326b99dc30c8bfe268a0",
+  "parser_git_commit": null,
+  "channel": null,
+  "units": null,
+  "sampling_interval": null,
+  "transform": "cumsum of independent N(0,1) increments",
+  "series": [
+    {
+      "series_id": 1,
+      "path": "data/processed/syn_rw/v1-0d2f9b8222177560/series_000001.npy",
+      "n": 20000,
+      "start_time": null,
+      "end_time": null,
+      "sha256": "2809ec463535be5a4e555bbada54c3ffdc66123f6de37e9cb8782d9014b8b754"
+    }
+  ],
+  "total_points": 20000,
+  "missing_rows": 0,
+  "split_count": 0,
+  "seed": 20261125,
+  "notes": "Locally generated Gaussian random walk following the synthetic data distribution described in CIVET. This is not the paper's original SYN binary and not a 10M reproduction. RNG=PCG64, increments=N(0,1), transform=cumsum, numpy=1.26.4, n=20000, seed=20261125. Runs that share this seed are prefixes of one another when the only change is a larger n; they are not independent repetitions."
+}

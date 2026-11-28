@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "workload_id": "syn_core",
+  "workload_version": "f247d9df0ab9dd0f",
+  "purpose": "core",
+  "mode": "remolded",
+  "dataset_id": "syn_rw",
+  "source_dataset_version": "v1-6505ce4863da4670",
+  "source_manifest_path": "data/manifests/syn_rw-v1-6505ce4863da4670.json",
+  "source_manifest_sha256": "c70cf68c905be882d853fb2ff15c89c1ab388353184b8329d2b59e1efcde81f1",
+  "source_processed_sha256": "77b69439a4e0f8425c54a918bc2be6610200b1afce174f7b3c96d5c2d80793c7",
+  "source_length_range": [
+    32,
+    64
+  ],
+  "search_length_range": null,
+  "master_seed": 20261125,
+  "rng": "PCG64",
+  "numpy_version": "1.26.4",
+  "python_version": "3.11.9",
+  "generator_source_sha256": "89f8b6f8863327f20086a75f1b9cb09a417fb126f36fb8aa177f302521b5d92c",
+  "generator_git_commit": null,
+  "query_count": 20,
+  "query_length": 48,
+  "noise_ratio": 0.05,
+  "sampling": "uniform_without_replacement",
+  "rank_order": "series_id,length,start",
+  "construction": "scaled = Definition4(source_window, query_length); noise_std = noise_ratio * population_std(source_window); query = scaled when noise_std == 0, otherwise scaled + standard_normal(query_length) * noise_std",
+  "queries": [
+    {
+      "query_id": 1,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 277,
+      "source_length": 46,
+      "source_window_sha256": "ca36706cbbc8004b3d8aef7bd679e9c53826c4f02ae8b87ab417b6430aadefc1",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.10928422391675806,
+      "noise_seed": 238559335871025212,
+      "query_path": "data/queries/syn_core/query_000001.npy",
+      "query_sha256": "9a785e88aaf96a6ed533aa153c63e415ccd34c69a385a25c77bfb55a7b666e99",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 2,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3423,
+      "source_length": 43,
+      "source_window_sha256": "87db326e5338cdb1b2738e4823c5530094a3e8a35441a4229d615434544c52e7",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.08400700296938453,
+      "noise_seed": 7303996435152729240,
+      "query_path": "data/queries/syn_core/query_000002.npy",
+      "query_sha256": "585ba696d65315a6ebd8f44dbb2f75eca2f50c47b3af30e842e0ce61954d799c",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 3,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 1264,
+      "source_length": 36,
+      "source_window_sha256": "5117b3313832ea6b3513e07282f31e620f2f798cbfea18d34cf09b74831616b9",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.0661583159067421,
+      "noise_seed": 7235623273623007616,
+      "query_path": "data/queries/syn_core/query_000003.npy",
+      "query_sha256": "d48266a858d5ccc7f287d1a1dcce59142566aa9bec1c8c82d8a5f5a9d4d0a0ea",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 4,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 1108,
+      "source_length": 33,
+      "source_window_sha256": "4fac263fe9a1bb53bd91444ac5fb04c8a4fb8082411b5077986a6ddfc3341d8b",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.10508926158985572,
+      "noise_seed": 735678726557316679,
+      "query_path": "data/queries/syn_core/query_000004.npy",
+      "query_sha256": "fe92126aea018e1bc5fc7bb491ff4e5f86d11959dc01fc6eae2f9d5d5ed95952",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 5,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3077,
+      "source_length": 60,
+      "source_window_sha256": "ebfc101ed2c561c23f394d0fe9f73178d051a2fb4e80293709259af81d4da7b4",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.09133209859173104,
+      "noise_seed": 5165673455959742602,
+      "query_path": "data/queries/syn_core/query_000005.npy",
+      "query_sha256": "ce231004436255b40f6f742f6641213bfde33abc8d12242ca2673d1a58921394",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 6,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 940,
+      "source_length": 42,
+      "source_window_sha256": "f4f6d044ae1da56413b57a4fe7ff212244e788f26a22014c6c2613744621c408",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.07687277608697961,
+      "noise_seed": 80024361692829108,
+      "query_path": "data/queries/syn_core/query_000006.npy",
+      "query_sha256": "622d4ebd62d17d5b25383160542711885f97585759c8b7778760869ef09404d1",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 7,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3719,
+      "source_length": 40,
+      "source_window_sha256": "fbe21f2d6c25c9521e0fda39d2014c02e5cf5704eef7194d0bb56a30a2cdcca7",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.16727818652640772,
+      "noise_seed": 6998650996171773185,
+      "query_path": "data/queries/syn_core/query_000007.npy",
+      "query_sha256": "ed24ae4ab46ad282b9c54ac1b0ee6775646e7f751a263614bbfa548ae6c3c83b",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 8,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2985,
+      "source_length": 54,
+      "source_window_sha256": "1ac8d0047fea77789ef7869f3d315ac007a02c01173ac9f444291aaf4fb1c245",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.13333286801998842,
+      "noise_seed": 1013628755816486155,
+      "query_path": "data/queries/syn_core/query_000008.npy",
+      "query_sha256": "e53edbcba58002ffefa1115f8c4283d14da8e2c9d40a1499bace3ef893888db0",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 9,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2856,
+      "source_length": 37,
+      "source_window_sha256": "d1d291aace591c5dab08f8dac57829f9eb32a2eb12dc19f4e4e8b510cc267f11",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.19065603166251077,
+      "noise_seed": 429947110731865394,
+      "query_path": "data/queries/syn_core/query_000009.npy",
+      "query_sha256": "a6aff98bf7e7b5f71b2a538881efd4b5a7a5d026d2fb748abfe08a1053d9e189",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 10,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2852,
+      "source_length": 39,
+      "source_window_sha256": "608aa8b8329e137cacc2bad131dfcb8274b2c72b19b76244e41919b185a4c0f8",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.18261943291816796,
+      "noise_seed": 3055688410437437707,
+      "query_path": "data/queries/syn_core/query_000010.npy",
+      "query_sha256": "ac21f54b08dc660cc229c240ef10f4f472f3d87ea3c266224c9ed699937b9825",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 11,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2993,
+      "source_length": 38,
+      "source_window_sha256": "43e744c32f00b1b33551cda6859f90adac0e6dba1b19eb49302c43493e8dd0c0",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.1208092788735758,
+      "noise_seed": 9094166432641412370,
+      "query_path": "data/queries/syn_core/query_000011.npy",
+      "query_sha256": "14fbf580fd98894a3011c6a37c2d5f4c452ea86c83c5e6c6d96ed44e2e4002c4",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 12,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 1911,
+      "source_length": 32,
+      "source_window_sha256": "49f10a62cbbd18aac2467755f26bbd6384a8e405016a20e768f82bcc5cd9b52c",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.125487136158256,
+      "noise_seed": 7482095265508854112,
+      "query_path": "data/queries/syn_core/query_000012.npy",
+      "query_sha256": "be9615f17d6050feff91e2f5b7812efafb2f04b51fa09d053748ac9d35514d31",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 13,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3390,
+      "source_length": 44,
+      "source_window_sha256": "8227139e79bb809affded6a01e2ee9323299bd18450bdd297d5586143a628841",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.07404228548427252,
+      "noise_seed": 3073754866239119300,
+      "query_path": "data/queries/syn_core/query_000013.npy",
+      "query_sha256": "176f41334b363fdc9d376c0dff80d17f00ba6b749fb55245de70d508463388f1",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 14,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2374,
+      "source_length": 48,
+      "source_window_sha256": "6a2a3130e21c538b725242ecf8ed205b60b24182ac590ba01682e495f47f3c3d",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.13556974407416195,
+      "noise_seed": 4158145137656140265,
+      "query_path": "data/queries/syn_core/query_000014.npy",
+      "query_sha256": "6cce0993f4ef2add63479f508518b3a02bfd1c141d414056ce76a73783c1ec44",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 15,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 531,
+      "source_length": 49,
+      "source_window_sha256": "c2ccf82595a0b6862c9201db7b0b7cbac8d7372099b2041150db64ece0f7a3ba",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.11460273241788102,
+      "noise_seed": 3614033893724510764,
+      "query_path": "data/queries/syn_core/query_000015.npy",
+      "query_sha256": "5cfe0641a2296670be1325c9b8f38aea7c97266b1a752cb8c5b699d78094b203",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 16,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 4429,
+      "source_length": 57,
+      "source_window_sha256": "398b8f53983d2786046de47a130afa3ced5de1e2c5a20ff205c5241ab6b1d6d7",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.09436337553663629,
+      "noise_seed": 5907674839636068446,
+      "query_path": "data/queries/syn_core/query_000016.npy",
+      "query_sha256": "578b4a2d6b01d080748765139d4d86bd422b91495f8761e08d216eda7710cdce",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 17,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2348,
+      "source_length": 44,
+      "source_window_sha256": "59f8f19186b608559efc0ed0e3ece7bc9516a53f7e3721f98402fc2e4bcefc58",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.13185122806014368,
+      "noise_seed": 3402848527081859592,
+      "query_path": "data/queries/syn_core/query_000017.npy",
+      "query_sha256": "2cf413d6180fd75c588d711cb4888db0a08b6511ca2359a8f17f989aba6be796",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 18,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3626,
+      "source_length": 57,
+      "source_window_sha256": "d8ac324abcb772155e9b4a1cdc17325ee9251ca4d159f1e733cc9d5d5ee1fa31",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.1147938356893695,
+      "noise_seed": 7499991916589857344,
+      "query_path": "data/queries/syn_core/query_000018.npy",
+      "query_sha256": "4957fc81530f97449281064c911fda9f42c4f5ac416195da9abd458bce183e0e",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 19,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 2736,
+      "source_length": 52,
+      "source_window_sha256": "308859c5d96c6d3d6c6efdb2a167e869faff0b6ad5ee2c35e820c639a745b12f",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.12877771393010545,
+      "noise_seed": 2611334147247786470,
+      "query_path": "data/queries/syn_core/query_000019.npy",
+      "query_sha256": "02ef54c1f887d5d587adefb0dd5ed953982e2bb4c68026fd92818fa9b226af1d",
+      "self_match_possible": true
+    },
+    {
+      "query_id": 20,
+      "role": "remolded",
+      "e0": false,
+      "source_series_id": 1,
+      "source_start": 3042,
+      "source_length": 37,
+      "source_window_sha256": "3c1ff5c0b3b3af8950a5ffae6948c3d6cb5728cfaa49ea380649c621e6bf67bf",
+      "query_length": 48,
+      "noise_ratio": 0.05,
+      "noise_std": 0.1577810751327358,
+      "noise_seed": 7725051485724230589,
+      "query_path": "data/queries/syn_core/query_000020.npy",
+      "query_sha256": "49930d08ee54e7bd79c237c0c642d9a9a76df87d0dbcb83c2f1c0566183aa62f",
+      "self_match_possible": true
+    }
+  ],
+  "workload_sha256": "955c505aede8168026581dc1fba08f3a52103d8f5527c890840b8ac0985cb9ba",
+  "compatible_datasets": [
+    {
+      "dataset_id": "syn_rw",
+      "version": "v1-6505ce4863da4670",
+      "manifest_path": "data/manifests/syn_rw-v1-6505ce4863da4670.json",
+      "manifest_sha256": "c70cf68c905be882d853fb2ff15c89c1ab388353184b8329d2b59e1efcde81f1",
+      "processed_sha256": "77b69439a4e0f8425c54a918bc2be6610200b1afce174f7b3c96d5c2d80793c7",
+      "point_count": 5000,
+      "role": "source",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 7,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 8,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 9,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 10,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 11,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 12,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 13,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 14,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 15,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 16,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 17,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 18,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 19,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 20,
+          "self_match_possible": true
+        }
+      ]
+    },
+    {
+      "dataset_id": "syn_rw",
+      "version": "v1-dbbca89f9e3e69d0",
+      "manifest_path": "data/manifests/syn_rw-v1-dbbca89f9e3e69d0.json",
+      "manifest_sha256": "1034b9a5e8ab23e44f63cc0a864a83576e8e671e76dd69d660d1e7e8a95abdf5",
+      "processed_sha256": "48812e92286b434dbcc8e8532dc95b990169a902c480f318cff645ba290d484f",
+      "point_count": 1000,
+      "role": "scale_target",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 7,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 8,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 9,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 10,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 11,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 12,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 13,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 14,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 15,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 16,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 17,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 18,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 19,
+          "self_match_possible": false
+        },
+        {
+          "query_id": 20,
+          "self_match_possible": false
+        }
+      ]
+    },
+    {
+      "dataset_id": "syn_rw",
+      "version": "v1-0d2f9b8222177560",
+      "manifest_path": "data/manifests/syn_rw-v1-0d2f9b8222177560.json",
+      "manifest_sha256": "c8654aa256ee0d2a44fc5c65cbfa6bf04a014834aab79b3117f63a98c48d6bfa",
+      "processed_sha256": "50c43f84ff4186af79e43b5670f93ada9cacd698ab36326b99dc30c8bfe268a0",
+      "point_count": 20000,
+      "role": "scale_target",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 7,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 8,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 9,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 10,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 11,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 12,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 13,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 14,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 15,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 16,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 17,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 18,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 19,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 20,
+          "self_match_possible": true
+        }
+      ]
+    },
+    {
+      "dataset_id": "syn_rw",
+      "version": "v1-9b101f63dc040db1",
+      "manifest_path": "data/manifests/syn_rw-v1-9b101f63dc040db1.json",
+      "manifest_sha256": "0ee3425d65cc951af58a9ffadf18eaeafaad2b85d3f5f31f49c5033ebc152a7a",
+      "processed_sha256": "f3a521bd6472b6e46044bf64ca10844e5c900593f117b1c45a07a04e7f0201d7",
+      "point_count": 50000,
+      "role": "scale_target",
+      "queries": [
+        {
+          "query_id": 1,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 2,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 3,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 4,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 5,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 6,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 7,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 8,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 9,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 10,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 11,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 12,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 13,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 14,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 15,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 16,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 17,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 18,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 19,
+          "self_match_possible": true
+        },
+        {
+          "query_id": 20,
+          "self_match_possible": true
+        }
+      ]
+    }
+  ],
+  "search_series_ids": null,
+  "search_point_count": null,
+  "notes": "purpose=core. Sampled uniformly without replacement in series_id, length, start order. The source window is provenance, not a guaranteed Top-1. Pilot and core use different master seeds. A 1k target keeps its own dataset version; a missing source window there does not make the query illegal."
+}
