@@ -545,3 +545,13 @@ E2 和 E3 没有运行。正式准备仍是 `NOT_READY`，Formal Core 仍是 `NO
 第一次 E9 调度因兼容表缺少检索序列而 `bind_failed`。该失败保留在 `results/formal`，账本没有回滚。修复后的六组结果才进入分布研究。离线宽度和 `sqrt(LB2)/D` 诊断不进入正式查询计时，也不作为生产剪枝证据。三个 seed 上，rho=0.95 的实数包络更宽，离线紧致度更高，正式候选评估数仍是 163449。没有为了贴合原假设更换 seed。
 
 `environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。E4、E5、E10 和 Algorithm 2 没有启动。批准文件继续留在它所绑定的 commit 之外。
+
+## ADR-EXP-004 剩余正式矩阵和图表
+
+- 日期：2026-11-29
+- 来源：Phase 24 在 `FUNCTIONAL_NO_PRUNING` 下补齐 E4、E5、E10 和 EXP-004。Independent Human Review 仍是 `NOT_PERFORMED`。
+- 决定：E4 复用已发布 `syn_core` 前 10 条查询，不按规模重新生成。1k 上来源窗口缺失的 self-match 沿用兼容表里的 false。20k 只在 1k/5k 正确且外推低于 §17.3 门槛后运行。E5 对两个长度范围重建索引和 reference，查询数组保持 `gap_core` 前 10 条。E10 固定使用 manifest 第一条查询和 K=5。
+
+正式运行绑定 commit `8a8b162826ac975579e402906cb14d152e8a6b65`。`src/civet` 字节与 E9 相同。E2/E3、E6、E9 的 run 身份不改写。图和汇总从原始 CSV 计算。E6 中部分方法快于 exhaustive、E2 中索引方法慢于 exhaustive，两组都保留。E9 紧致度上升伴随抽样候选上的 sqrt(LB2) 上升，抽样距离中位数基本不变。没有把 6000 个样本当成 6000 次独立实验。
+
+没有运行 50k、100k、`[32,96]` 或 Algorithm 2。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。
