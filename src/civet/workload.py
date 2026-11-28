@@ -38,8 +38,8 @@ CONSTRUCTION = (
     "noise_std = noise_ratio * population_std(source_window); "
     "query = scaled when noise_std == 0, otherwise scaled + standard_normal(query_length) * noise_std"
 )
-MODES = ("remolded", "fixed")
-PURPOSES = ("core", "pilot", "smoke")
+MODES = ("remolded", "fixed", "paired_ar1")
+PURPOSES = ("core", "pilot", "smoke", "extension")
 _TOP_FIELDS = (
     "schema_version",
     "workload_id",
@@ -72,6 +72,8 @@ _TOP_FIELDS = (
     "search_point_count",
     "notes",
 )
+_OPTIONAL_TOP_FIELDS = ("extension",)
+_OPTIONAL_QUERY_FIELDS = ("generation",)
 _QUERY_FIELDS = (
     "query_id",
     "role",
@@ -541,6 +543,8 @@ def _base_document(
     search_point_count: int | None,
     notes: str,
     root: Path,
+    construction: str | None = None,
+    extension: dict[str, object] | None = None,
 ) -> dict[str, object]:
     document: dict[str, object] = {
         "schema_version": SCHEMA_VERSION,
@@ -566,7 +570,7 @@ def _base_document(
         "noise_ratio": noise_ratio,
         "sampling": sampling,
         "rank_order": RANK_ORDER if sampling == SAMPLING_WITHOUT_REPLACEMENT else "explicit",
-        "construction": CONSTRUCTION,
+        "construction": CONSTRUCTION if construction is None else construction,
         "queries": queries,
         "workload_sha256": "",
         "compatible_datasets": compatible,
@@ -574,6 +578,8 @@ def _base_document(
         "search_point_count": search_point_count,
         "notes": notes,
     }
+    if extension is not None:
+        document["extension"] = extension
     document["workload_version"] = _version(document)
     document["workload_sha256"] = aggregate_sha256(document)
     return document
@@ -686,6 +692,18 @@ def _validate_workload_document(document: dict[str, object]) -> None:
         ratio = _require_finite("noise_ratio", document["noise_ratio"])
         if ratio < 0.0:
             raise ValueError("noise_ratio must be >= 0")
+    elif mode == "paired_ar1":
+        if document["sampling"] != SAMPLING_EXPLICIT or document["rank_order"] != "explicit" or document["rng"] != RNG_NAME:
+            raise ValueError("paired_ar1 sampling, rank order, or rng is inconsistent")
+        _require_int("master_seed", document["master_seed"], 0, 2**64 - 1)
+        _require_int("query_length", document["query_length"], 2, 512)
+        if document["noise_ratio"] != 0.0:
+            raise ValueError("paired_ar1 noise_ratio must be 0")
+        extension = document.get("extension")
+        if type(extension) is not dict:
+            raise ValueError("paired_ar1 workload requires an extension record")
+        if extension.get("paired_innovations") is not True or extension.get("query_burn_in") != 0:
+            raise ValueError("paired_ar1 extension record is incomplete")
     else:
         if document["sampling"] != SAMPLING_EXPLICIT or document["rank_order"] != "explicit" or document["rng"] != "none":
             raise ValueError("fixed sampling, rank order, or rng is inconsistent")
@@ -716,7 +734,19 @@ def _validate_workload_document(document: dict[str, object]) -> None:
             _require_int("noise_seed", item["noise_seed"], 0, 2**63 - 1)
             if item["role"] != "remolded" or item["e0"] is not False:
                 raise ValueError(f"query {query_id}: remolded role is inconsistent")
+        elif mode == "paired_ar1":
+            if item.get("generation") != "paired_ar1" or item["role"] != "paired_ar1" or item["e0"] is not False:
+                raise ValueError(f"query {query_id}: paired_ar1 generation is inconsistent")
+            if item["self_match_possible"] is not False:
+                raise ValueError(f"query {query_id}: an independent query is not a source window")
+            if query_length != int(document["query_length"]) or item["noise_seed"] is not None:
+                raise ValueError(f"query {query_id}: paired_ar1 length or noise seed is inconsistent")
+            item_ratio = _require_finite("noise_ratio", item["noise_ratio"])
+            if item_ratio != 0.0 or noise_std != 0.0:
+                raise ValueError(f"query {query_id}: paired_ar1 has no added noise")
         else:
+            if item.get("generation") is not None:
+                raise ValueError(f"query {query_id}: generation is only used by paired_ar1")
             item_ratio = _require_finite("noise_ratio", item["noise_ratio"])
             if item_ratio < 0.0:
                 raise ValueError(f"query {query_id}: noise_ratio must be >= 0")
@@ -766,7 +796,7 @@ def load_workload(manifest: Path) -> dict[str, object]:
     document = json.loads(raw.read_text(encoding="utf-8"))
     if type(document) is not dict:
         raise ValueError("workload manifest must be an object")
-    unknown = sorted(set(document) - set(_TOP_FIELDS))
+    unknown = sorted(set(document) - set(_TOP_FIELDS) - set(_OPTIONAL_TOP_FIELDS))
     if unknown:
         raise ValueError("unknown workload fields: " + ", ".join(unknown))
     missing = [name for name in _TOP_FIELDS if name not in document]
@@ -803,7 +833,7 @@ def load_workload(manifest: Path) -> dict[str, object]:
     for item in queries:
         if type(item) is not dict:
             raise ValueError("each query must be an object")
-        unknown_query = sorted(set(item) - set(_QUERY_FIELDS))
+        unknown_query = sorted(set(item) - set(_QUERY_FIELDS) - set(_OPTIONAL_QUERY_FIELDS))
         if unknown_query:
             raise ValueError("unknown query fields: " + ", ".join(unknown_query))
         query_id = _require_int("query_id", item["query_id"], 1)
@@ -812,16 +842,25 @@ def load_workload(manifest: Path) -> dict[str, object]:
         seen.add(query_id)
         expected_id += 1
         _load_query_file(root, item)
-        source = _take_window(
-            source_store,
-            _require_int("source_series_id", item["source_series_id"], INT64_MIN, INT64_MAX),
-            _require_int("source_start", item["source_start"], 0),
-            _require_int("source_length", item["source_length"], 2),
-        )
-        if _window_sha(source) != item["source_window_sha256"]:
-            raise ValueError(f"query {query_id}: source window sha256 does not match")
-        if item["self_match_possible"] is not True:
-            raise ValueError(f"query {query_id}: source window is present, so self_match_possible is true")
+        if document["mode"] == "paired_ar1":
+            if item.get("generation") != "paired_ar1" or item["self_match_possible"] is not False:
+                raise ValueError(f"query {query_id}: paired_ar1 provenance is inconsistent")
+            window_sha = item["source_window_sha256"]
+            if type(window_sha) is not str or len(window_sha) != 64:
+                raise ValueError(f"query {query_id}: innovation sha256 is missing")
+        else:
+            if item.get("generation") is not None:
+                raise ValueError(f"query {query_id}: generation is only used by paired_ar1")
+            source = _take_window(
+                source_store,
+                _require_int("source_series_id", item["source_series_id"], INT64_MIN, INT64_MAX),
+                _require_int("source_start", item["source_start"], 0),
+                _require_int("source_length", item["source_length"], 2),
+            )
+            if _window_sha(source) != item["source_window_sha256"]:
+                raise ValueError(f"query {query_id}: source window sha256 does not match")
+            if item["self_match_possible"] is not True:
+                raise ValueError(f"query {query_id}: source window is present, so self_match_possible is true")
     _check_search_subset(document, source_store)
     for entry in document["compatible_datasets"]:
         _check_compatible(root, entry, queries, source_store)

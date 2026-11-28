@@ -27,10 +27,11 @@
 | DATA-004 | IMPLEMENTED_AND_TESTED_PENDING_REVIEW |
 | EXP-001 | IMPLEMENTED_AND_TESTED_PENDING_REVIEW |
 | EXP-002 Pilot | COMPLETED_PENDING_REVIEW |
-| Formal Experiment Readiness | NOT_READY |
-| Formal Core | NOT_STARTED |
+| Formal Experiment Readiness | GATE_OPENED_SINGLE_OWNER |
+| Formal Core | COMPLETED_PENDING_REVIEW |
+| Core Benchmarks | COMPLETED_PENDING_REVIEW |
 
-PAPER-001 还没有第二位成员签字，所以不能标成 DONE。API Freeze = NOT_FROZEN。Human Review = PENDING。MATH-001 Independent Oracle Cross-Validation = PASSED。DATA-001 Independent Candidate Validation = PASSED。这两项来自 BASELINE-001，并在 BASELINE-002 的逐对近并列诊断和随机数值样本上再次通过。它们不是人工签字，也不把 MATH-001、DATA-001、PAPER-001、API-001、BASELINE-001、BASELINE-002 或 UPAA-001 标成 DONE。Production Pruning Path = IMPLEMENTED_GATED。Production Certified Pruning = DISABLED_UNCERTIFIED_ENVIRONMENT。Conditional Pruning Path Tests = PASSED_ON_TESTED_INPUTS。Runtime Environment Certification = PENDING。Optimization Status = PENDING。No False Dismissals 仍未对所有输入证明。INDEX-001 的 Block 表示、INDEX-002 的 SAX/invSAX 和 INDEX-003 的紧凑 Envelope 都已实现并测试，等待人工复核，不能标成 DONE。UPAA-002 的条件误差界已写下，运行环境认证仍是 PENDING。Oracle 的 Decimal 精度上限是 200 位，不是任意精度证明。公式没有改。`guard_d2` 没有改。
+PAPER-001 还没有第二位成员签字，所以不能标成 DONE。API Freeze = NOT_FROZEN。Independent Human Review = NOT_PERFORMED。Review Mode = SINGLE_OWNER。MATH-001 Independent Oracle Cross-Validation = PASSED。DATA-001 Independent Candidate Validation = PASSED。这两项来自 BASELINE-001，并在 BASELINE-002 的逐对近并列诊断和随机数值样本上再次通过。它们不是人工签字，也不把 MATH-001、DATA-001、PAPER-001、API-001、BASELINE-001、BASELINE-002 或 UPAA-001 标成 DONE。Production Pruning Path = IMPLEMENTED_GATED。Production Certified Pruning = DISABLED_UNCERTIFIED_ENVIRONMENT。Conditional Pruning Path Tests = PASSED_ON_TESTED_INPUTS。Runtime Environment Certification = PENDING。Optimization Status = PENDING。No False Dismissals 仍未对所有输入证明。INDEX-001 的 Block 表示、INDEX-002 的 SAX/invSAX 和 INDEX-003 的紧凑 Envelope 都已实现并测试，等待人工复核，不能标成 DONE。UPAA-002 的条件误差界已写下，运行环境认证仍是 PENDING。Oracle 的 Decimal 精度上限是 200 位，不是任意精度证明。公式没有改。`guard_d2` 没有改。
 
 ## 环境
 
@@ -691,4 +692,10 @@ E0 回归是 `results/pilot/20261128T131541Z_c569dac9_ef6d54b7`，CLI 退出码 
 
 唯一跳过仍是 `tests/test_data.py:422` 的 WinError 1314。warning 仍是测试故意写入的同名 zip 成员。0 failed，0 xfailed。没有把上一阶段的 393 passed 当作这次的结果。
 
-EXP-002 Pilot 仍是 `COMPLETED_PENDING_REVIEW`。Formal Experiment Readiness 仍是 `NOT_READY`。Formal Core 仍是 `NOT_STARTED`。EXP-002 不能标成 DONE。
+EXP-002 Pilot 仍是 `COMPLETED_PENDING_REVIEW`。当时 Formal Experiment Readiness 仍是 `NOT_READY`，Formal Core 仍是 `NOT_STARTED`。下面的 Core 运行发生在这次记录之后。
+
+## EXP-002 Core 本次证据
+
+本地 checkpoint 是 `96505de01cafc7e00123e9df540972a986b4bb61`。批准文件在这个 commit 之外。`formal_release_status()` 对四份 E2/E3 配置返回 `ready=true`，`review_mode=SINGLE_OWNER`，`independent_human_review=NOT_PERFORMED`。没有独立组员复核。生产剪枝仍关闭。
+
+E2 和 E3 已实际写入 `results/formal`。四组都是 `aggregate_usable=true`。查询 600 行全部 `ok`/`pass`，`is_exact=true`，`exact_evaluated=163449`，五个 pruned 字段都是 0。method worker 30 个，匹配 2760 行。E3 的 240 个 Top-1 与同一 dataset/query 的 E2 exhaustive Top-1 一致。详细数字在 `docs/core_benchmark_results.md`。累计正式墙钟 475.5 秒。E4 未运行，整个 EXP-002 不能标成 DONE。这次结果文档写在 checkpoint 之后，不在该 commit 里。

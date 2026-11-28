@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "repeats": 2,
+  "threads": 1,
+  "query_timeout_s": 60,
+  "build_timeout_s": 300,
+  "worker_timeout_s": 1200,
+  "rss_soft_bytes": 4294967296,
+  "rss_hard_bytes": 6442450944,
+  "available_ram_min_bytes": 8589934592,
+  "available_ram_soft_bytes": 4294967296,
+  "available_ram_hard_bytes": 3221225472,
+  "candidate_cap": 2000000,
+  "disk_free_min_bytes": 10737418240,
+  "n_limit": null,
+  "extra_query_ids": [],
+  "search_series_ids": null,
+  "lengths": {
+    "lo": 32,
+    "hi": 64
+  },
+  "index": {
+    "m": 8,
+    "W": 8,
+    "H": 8,
+    "ws": 4,
+    "sax_bits": 8,
+    "leaf_capacity": 64
+  },
+  "oracle_check": false,
+  "experiment": "e9",
+  "dataset_manifest": "data/manifests/syn_ar1-v1-e32a39a43710b192.json",
+  "dataset_manifest_sha256": "aa454d24239ba8447925b2104e4975f4bf1111c09f86fedcd19aea827ab1cd79",
+  "processed_sha256": "2e26abb5afa1d2c03db4d7e0592f579c84355242ab42650e54e01a908e42abed",
+  "workload_manifest": "data/queries/ar1_s101_r0p95/workload.json",
+  "workload_manifest_sha256": "262a9a3895089ac0c50a9ff7b4c0d3109d1d1685f7dfc764f427193f88310f25",
+  "workload_sha256": "1e1541468aaddb09e6ffb5d3428d67ed5fd9a1d2c69b9ec9fe7f84316ff247da",
+  "query_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "search": {
+    "k": [
+      1
+    ],
+    "max_visit": 5,
+    "certified_pruning": true,
+    "enhanced_filter": false
+  },
+  "methods": [
+    "exhaustive",
+    "block",
+    "envelope"
+  ],
+  "seed": 101
+}

@@ -1,0 +1,30 @@
+{
+  "dataset_id": "syn_ar1",
+  "version": "v1-d60470250237255f",
+  "source_url": null,
+  "source_citation": null,
+  "license": null,
+  "download_utc": null,
+  "raw_sha256": null,
+  "processed_sha256": "19802ad4472fe9db05e62bb449a394e89c063d2186e50dc9dc7ab7db98ba7d74",
+  "parser_git_commit": null,
+  "channel": null,
+  "units": null,
+  "sampling_interval": null,
+  "transform": "paired AR(1), x[0]=epsilon[0]; x[t]=rho*x[t-1]+sqrt(1-rho*rho)*epsilon[t], rho=0.95, burn_in=256",
+  "series": [
+    {
+      "series_id": 1,
+      "path": "data/processed/syn_ar1/v1-d60470250237255f/series_000001.npy",
+      "n": 5000,
+      "start_time": null,
+      "end_time": null,
+      "sha256": "1143823e075d2bd4984b648b282ae06f76679ef8446d8f596c07c62239ea8d3b"
+    }
+  ],
+  "total_points": 5000,
+  "missing_rows": 0,
+  "split_count": 0,
+  "seed": 102,
+  "notes": "EXT-001 paired AR(1). Data epsilon is PCG64(seed) of length burn_in+N, shared by every rho of that seed; the first burn_in points are discarded. Query epsilon is PCG64(seed+1000003), independent of the data stream, shared by the same query index across rho, with query_burn_in=0. No global z-normalization is applied. rho=0.95, seed=102, n=5000, burn_in=256, numpy=1.26.4. This is not the DATA-002 tiny AR(1) fixture and not a Core remolded workload."
+}

@@ -26,6 +26,8 @@ data/processed/*
 !data/processed/tiny_correctness/**
 !data/processed/tiny_correctness_empty/
 !data/processed/tiny_correctness_empty/**
+!data/processed/syn_ar1/
+!data/processed/syn_ar1/**
 
 # DATA-003 keeps the UCI zip and processed gap_uci or appliances_uci arrays
 # ignored by the rules above. Manifests in data/manifests/ stay visible.

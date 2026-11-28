@@ -527,3 +527,9 @@ E2 和 E3 没有运行。正式准备仍是 `NOT_READY`，Formal Core 仍是 `NO
 - 决定：`formal_release_status()` 增加 `review_mode=SINGLE_OWNER`。该模式要求 `independent_human_review=NOT_PERFORMED` 和 `owner_scope_acceptance=CONFIRMED`。它记录负责人的范围确认，不把它写成独立源码复核。Git、lock、配置、数据身份、预算、资源、运行中身份变化、生产剪枝禁用，以及拒绝测试替身，这些检查都保留。没有把 `ready` 写死为 true。
 
 批准文件在它所绑定的 commit 之外。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。
+
+## ADR-EXP-002e E2 与 E3 已实际运行
+
+- 日期：2026-11-28
+- 来源：checkpoint `96505de01cafc7e00123e9df540972a986b4bb61` 之后，`formal_release_status()` 对四份配置返回 `ready=true`。Review Mode 是 `SINGLE_OWNER`。Independent Human Review 是 `NOT_PERFORMED`。
+- 决定：E2 SYN、E2 GAP、E3 SYN、E3 GAP 按现有配置实际执行，结果留在 `results/formal`。成功查询的生产剪枝为 0，`runtime_certified_at_start=false`。USI 和 envelope 的查询中位数慢于 exhaustive，比值小于 1，按实测保留。E4、E5、E6、E9、E10 和 Algorithm 2 没有启动。这次结果记录不在上述 commit 内。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。
