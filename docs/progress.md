@@ -30,8 +30,10 @@
 | Formal Experiment Readiness | GATE_OPENED_SINGLE_OWNER |
 | Formal Core | COMPLETED_PENDING_REVIEW |
 | Core Benchmarks | COMPLETED_PENDING_REVIEW |
+| E6 Ablation | COMPLETED_PENDING_REVIEW |
+| EXT-001 / E9 minimum | COMPLETED_PENDING_REVIEW |
 
-PAPER-001 还没有第二位成员签字，所以不能标成 DONE。API Freeze = NOT_FROZEN。Independent Human Review = NOT_PERFORMED。Review Mode = SINGLE_OWNER。MATH-001 Independent Oracle Cross-Validation = PASSED。DATA-001 Independent Candidate Validation = PASSED。这两项来自 BASELINE-001，并在 BASELINE-002 的逐对近并列诊断和随机数值样本上再次通过。它们不是人工签字，也不把 MATH-001、DATA-001、PAPER-001、API-001、BASELINE-001、BASELINE-002 或 UPAA-001 标成 DONE。Production Pruning Path = IMPLEMENTED_GATED。Production Certified Pruning = DISABLED_UNCERTIFIED_ENVIRONMENT。Conditional Pruning Path Tests = PASSED_ON_TESTED_INPUTS。Runtime Environment Certification = PENDING。Optimization Status = PENDING。No False Dismissals 仍未对所有输入证明。INDEX-001 的 Block 表示、INDEX-002 的 SAX/invSAX 和 INDEX-003 的紧凑 Envelope 都已实现并测试，等待人工复核，不能标成 DONE。UPAA-002 的条件误差界已写下，运行环境认证仍是 PENDING。Oracle 的 Decimal 精度上限是 200 位，不是任意精度证明。公式没有改。`guard_d2` 没有改。
+PAPER-001 还没有第二位成员签字，所以不能标成 DONE。API Freeze = NOT_FROZEN。Independent Human Review = NOT_PERFORMED。Review Mode = SINGLE_OWNER。MATH-001 Independent Oracle Cross-Validation = PASSED。DATA-001 Independent Candidate Validation = PASSED。这两项来自 BASELINE-001，并在 BASELINE-002 的逐对近并列诊断和随机数值样本上再次通过。它们不是人工签字，也不把 MATH-001、DATA-001、PAPER-001、API-001、BASELINE-001、BASELINE-002 或 UPAA-001 标成 DONE。Production Pruning Path = IMPLEMENTED_GATED。Production Certified Pruning = DISABLED_UNCERTIFIED_ENVIRONMENT。Conditional Pruning Path Tests = PASSED_ON_TESTED_INPUTS。Runtime Environment Certification = PENDING。Optimization Status = PENDING。No False Dismissals 仍未对所有输入证明。INDEX-001 的 Block 表示、INDEX-002 的 SAX/invSAX 和 INDEX-003 的紧凑 Envelope 都已实现并测试，等待人工复核，不能标成 DONE。UPAA-002 的条件误差界已写下，运行环境认证仍是 PENDING。Oracle 的 Decimal 精度上限是 200 位，不是任意精度证明。公式没有改。`guard_d2` 没有改。E6 和 EXT-001 最低矩阵已经实际运行，生产剪枝仍是 0。详细数字在 `docs/ablation_results.md` 和 `docs/distribution_study_results.md`。EXP-002 整体仍不能标成 DONE，E4、E5、E10 和 Algorithm 2 没有运行。
 
 ## 环境
 
@@ -699,3 +701,13 @@ EXP-002 Pilot 仍是 `COMPLETED_PENDING_REVIEW`。当时 Formal Experiment Readi
 本地 checkpoint 是 `96505de01cafc7e00123e9df540972a986b4bb61`。批准文件在这个 commit 之外。`formal_release_status()` 对四份 E2/E3 配置返回 `ready=true`，`review_mode=SINGLE_OWNER`，`independent_human_review=NOT_PERFORMED`。没有独立组员复核。生产剪枝仍关闭。
 
 E2 和 E3 已实际写入 `results/formal`。四组都是 `aggregate_usable=true`。查询 600 行全部 `ok`/`pass`，`is_exact=true`，`exact_evaluated=163449`，五个 pruned 字段都是 0。method worker 30 个，匹配 2760 行。E3 的 240 个 Top-1 与同一 dataset/query 的 E2 exhaustive Top-1 一致。详细数字在 `docs/core_benchmark_results.md`。累计正式墙钟 475.5 秒。E4 未运行，整个 EXP-002 不能标成 DONE。这次结果文档写在 checkpoint 之后，不在该 commit 里。
+
+## E6 与 EXT-001 本次证据
+
+针对性测试命令是 `.venv\Scripts\python.exe -m pytest tests/test_extension.py -q --tb=line`。退出码 0，6 passed。没有重跑完整 pytest，也没有重跑 E0、E1、E2、E3。
+
+E6 checkpoint 是 `1634b710ff41bc549937db09b0db4c0f862c4051`。E9 正式运行 checkpoint 是 `33bdda8ee59ebefa10b6a3b140cb5bd0ee0e9e0d`。从 `96505de` 到后者，`src/civet` 只改变 `workload.py` 并新增 `extension.py`。批准文件仍在 commit 之外，`independent_human_review=NOT_PERFORMED`。`formal_release_status()` 在两次正式调度前对所运行配置返回 `ready=true`。
+
+E6 两个 run 共 200 行查询、20 个 worker、200 行匹配，全部通过，候选数 163449，剪枝计数 0。E9 第一次绑定失败并留下六个 `bind_failed` 目录；修复兼容表后的六个 run 共 360 行查询、36 个 worker、360 行匹配，全部通过。离线诊断 6000 个样本没有出现 `LB>D`、负宽度或无穷端点。较高自相关在三个 seed 上都增大了实数包络宽度，同时提高了离线紧致度。正式查询仍评估全部候选。
+
+累计正式墙钟 961.326 秒。账本已释放 `e6` 和 `e9`，`e10` 的 17 秒预留仍保留。剩余约 13438.7 秒。E4、E5、E10 和 Algorithm 2 没有运行。

@@ -533,3 +533,15 @@ E2 和 E3 没有运行。正式准备仍是 `NOT_READY`，Formal Core 仍是 `NO
 - 日期：2026-11-28
 - 来源：checkpoint `96505de01cafc7e00123e9df540972a986b4bb61` 之后，`formal_release_status()` 对四份配置返回 `ready=true`。Review Mode 是 `SINGLE_OWNER`。Independent Human Review 是 `NOT_PERFORMED`。
 - 决定：E2 SYN、E2 GAP、E3 SYN、E3 GAP 按现有配置实际执行，结果留在 `results/formal`。成功查询的生产剪枝为 0，`runtime_certified_at_start=false`。USI 和 envelope 的查询中位数慢于 exhaustive，比值小于 1，按实测保留。E4、E5、E6、E9、E10 和 Algorithm 2 没有启动。这次结果记录不在上述 commit 内。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。
+
+## ADR-EXP-003 E6 与 EXT-001 最低矩阵
+
+- 日期：2026-11-29
+- 来源：Phase 23 在 `FUNCTIONAL_NO_PRUNING` 下执行 E6 和规范 §14.2 的最低 EXT-001 矩阵。Independent Human Review 仍是 `NOT_PERFORMED`。
+- 决定：E6 使用已发布 SYN/GAP 5k 和各自 Core workload 的前 10 条查询。EXT-001 使用 burn-in 256 的配对 AR(1)，查询来自独立创新流，并以 `paired_ar1` 模式记录 provenance。兼容表角色是 `paired_search_store`，`self_match_possible=false`。旧 Core workload 的必填字段和身份保持不变。
+
+正式 E6 绑定 commit `1634b710ff41bc549937db09b0db4c0f862c4051`。正式 E9 绑定 commit `33bdda8ee59ebefa10b6a3b140cb5bd0ee0e9e0d`。两次 checkpoint 都没有修改 distance、bounds、UPAA、block、envelope、search 或 benchmark 计时实现。E6 与 E9 的源码树哈希不同，结果按各自 run 的 `environment.json` 分开记录。
+
+第一次 E9 调度因兼容表缺少检索序列而 `bind_failed`。该失败保留在 `results/formal`，账本没有回滚。修复后的六组结果才进入分布研究。离线宽度和 `sqrt(LB2)/D` 诊断不进入正式查询计时，也不作为生产剪枝证据。三个 seed 上，rho=0.95 的实数包络更宽，离线紧致度更高，正式候选评估数仍是 163449。没有为了贴合原假设更换 seed。
+
+`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。E4、E5、E10 和 Algorithm 2 没有启动。批准文件继续留在它所绑定的 commit 之外。
