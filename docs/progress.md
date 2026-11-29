@@ -739,3 +739,9 @@ F1–F8 用同一批原始 CSV 重新生成。保存时包含标题边距。`doc
 完整 pytest 是 `.venv\Scripts\python.exe -m pytest -o addopts= -q -rs --tb=line`。结果是 2 failed，407 passed，1 skipped，1 warning，177.76 秒。两个失败来自对当前仓库的正式门禁断言：仓库已有 HEAD，并且磁盘上有未纳入本次 commit 的 `docs/formal_release_approval.json`。检索测试没有失败。
 
 `civet.cli validate --config configs/smoke.json` 返回 `status=ok candidate_count=692 queries=6`。小型 benchmark 写入 `results/pilot`。`generate_queries.py --preset all` 在已有 workload 上停止，没有改查询文件。16 份 manifest 的 SHA256 校验通过。证据压缩包是仓库根目录的 `CIVET_experiment_evidence.zip`，1,268,761 字节，SHA256 `e0329c2804aca4b9aaaa6cb34544768899ae5462f7775fafbf98f1515984b290`。原始 `results/formal` 没有改。没有 push。
+
+## 正式门禁测试隔离
+
+`tests/test_bench.py` 的两个失败来自对当前仓库的假设：仓库已有 HEAD，磁盘上又有未跟踪的批准文件。测试改为在临时 Git 仓库中分别构造无 HEAD、无批准文件和批准 commit 不匹配。生产放行条件没有放宽。
+
+专项测试 `tests/test_bench.py` 是 32 passed，150.11 秒。随后在 commit `b13d7fd5762976db23b2ee96aabc5af55c417117` 上运行完整 pytest，退出码 0：0 failed，409 passed，1 skipped，1 warning，295.53 秒。跳过仍是 WinError 1314。warning 仍是故意写入的重复 zip 成员。证据包大小和 SHA256 没有变化。脱敏副本的字节哈希不能写成原始 provenance 哈希。Git 历史中的作者邮箱在公开仓库中可见，历史没有重写。没有重跑正式实验，没有 push。

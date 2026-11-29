@@ -14,13 +14,13 @@ $env:NUMBA_NUM_THREADS='1'
 .\.venv\Scripts\python.exe -m pytest -o addopts= -q -rs --tb=line
 ```
 
-Result on this source: 2 failed, 407 passed, 1 skipped, 1 warning, 177.76 seconds.
+Result on commit `b13d7fd5762976db23b2ee96aabc5af55c417117`: 0 failed, 409 passed, 1 skipped, 1 warning, 295.53 seconds. Exit code 0.
 
 - Skipped: `tests/test_data.py:422`, WinError 1314, symlink privilege.
 - Warning: `tests/test_real_data.py` deliberately writes a duplicate zip member.
-- Failed: `tests/test_bench.py::test_formal_gate_rejects_missing_and_mismatched_approval` and `tests/test_bench.py::test_formal_gate_stays_closed`.
-- Those two tests call the formal gate on this checkout. They expect no Git HEAD and no `docs/formal_release_approval.json`. This checkout has a HEAD, and the approval file is present on disk but is not part of the release commit. The approval still names commit `8a8b162826ac975579e402906cb14d152e8a6b65`.
-- Search, distance, and index tests in the same run passed. This does not replace the earlier 397-passed record from 2026-11-28.
+- `tests/test_bench.py::test_formal_gate_rejects_missing_and_mismatched_approval` and `tests/test_bench.py::test_formal_gate_stays_closed` now construct a temporary Git repository. They check refusal when that repository has no HEAD, when it has a HEAD but no approval file, and when the approval commit does not match. They do not read or delete this checkout's HEAD or `docs/formal_release_approval.json`.
+- The approval file remains on disk and is still not part of the release commit. It still names commit `8a8b162826ac975579e402906cb14d152e8a6b65`.
+- The 2026-11-28 count of 397 passed is an earlier checkpoint. The earlier 2 failed / 407 passed run was the live-repository check before this isolation.
 
 ## Smoke
 
@@ -43,7 +43,9 @@ Result on this source: 2 failed, 407 passed, 1 skipped, 1 warning, 177.76 second
 - Size: 1,268,761 bytes.
 - SHA256: `e0329c2804aca4b9aaaa6cb34544768899ae5462f7775fafbf98f1515984b290`.
 
-The original `results/formal` directory was not modified. No email address was found in those results. The zip does not contain `Users/HP`.
+The original `results/formal` directory was not modified. No email address was found in those results. The zip does not contain `Users/HP`. Redaction can change file bytes, so a hash inside the original provenance is not the hash of the redacted copy. Obtain the zip from the repository root and unpack it with `Expand-Archive -Path CIVET_experiment_evidence.zip -DestinationPath evidence`.
+
+The Git commit metadata contains an author email. A public remote would show that address. The address is not copied into this note, and the history was not rewritten.
 
 ## GitHub
 

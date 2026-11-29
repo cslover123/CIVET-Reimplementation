@@ -16,10 +16,10 @@ This is a draft checklist for the owner. It is not a claim that the course packa
 - [x] Evidence map: `docs/report_evidence.md`.
 - [x] Original architecture drawing: `docs/architecture.svg`.
 - [x] Video script and shot list. No recording.
-- [x] Full pytest recorded for this release: 2 failed, 407 passed, 1 skipped, 1 warning. The two failures are the live formal-gate checks.
+- [x] Full pytest on `b13d7fd5762976db23b2ee96aabc5af55c417117`: 0 failed, 409 passed, 1 skipped, 1 warning. The skip is WinError 1314. The warning is the deliberate duplicate zip member.
 - [x] Smoke `validate` and `bench` were executed.
 - [x] Small processed GAP prefixes are in the tree with a CC BY 4.0 notice. The raw zip is not.
-- [x] `CIVET_experiment_evidence.zip` is the redacted formal-result archive. Original `results/formal` was not edited.
+- [x] `CIVET_experiment_evidence.zip` is the redacted formal-result archive: 1,268,761 bytes, SHA256 `e0329c2804aca4b9aaaa6cb34544768899ae5462f7775fafbf98f1515984b290`. Original `results/formal` was not edited. Redacted bytes can differ from the original provenance hashes.
 
 ## Owner must fill in
 

@@ -76,7 +76,7 @@ The full suite run for this release, with the thread variables above, was:
 .\.venv\Scripts\python.exe -m pytest -o addopts= -q -rs --tb=line
 ```
 
-Result: 2 failed, 407 passed, 1 skipped, 1 warning, 177.76 seconds. The skip is the Windows symlink privilege check in `tests/test_data.py`. The warning is the duplicate zip-member warning raised on purpose by `tests/test_real_data.py`. The two failures are `tests/test_bench.py` checks of the live repository: they expect this checkout to have no Git HEAD and no `docs/formal_release_approval.json`. This checkout has both. The approval file is the local record for the completed formal runs and is not part of the release commit. Those two failures are not search mismatches. The 2026-11-28 count of 397 passed is an earlier checkpoint, before this Git history and before that approval file existed.
+Result on commit `b13d7fd5762976db23b2ee96aabc5af55c417117`: 0 failed, 409 passed, 1 skipped, 1 warning, 295.53 seconds. The skip is the Windows symlink privilege check in `tests/test_data.py` (WinError 1314). The warning is the duplicate zip-member warning raised on purpose by `tests/test_real_data.py`. The formal-gate tests build a temporary Git repository for three refusals: no HEAD, no approval file, and an approval whose commit does not match that temporary repository. They do not delete this checkout's HEAD or approval file. The 2026-11-28 count of 397 passed is an earlier checkpoint.
 
 ## Data and queries
 
@@ -92,7 +92,15 @@ Do not run `scripts/generate_queries.py --preset all` on this tree. The publishe
 
 ## Formal experiments
 
-Formal output goes to `results/formal`. That directory is gitignored. The shareable copy is `CIVET_experiment_evidence.zip` in the repository root. It contains the same run files, including the six E9 bind failures. Absolute local checkout paths in that zip are replaced with `REDACTED_LOCAL_CHECKOUT`. The original `results/formal` directory was not edited, and the numeric results were not changed. `REDACTION.txt` inside the zip states that. Rebuild the zip with `scripts/pack_experiment_evidence.py` only on the machine that still has the original directory.
+Formal output goes to `results/formal`. That directory is gitignored. The shareable copy is already tracked at the repository root as `CIVET_experiment_evidence.zip`: 1,268,761 bytes, SHA256 `e0329c2804aca4b9aaaa6cb34544768899ae5462f7775fafbf98f1515984b290`. It contains the same run files, including the six E9 bind failures. After cloning, unpack it into an empty directory:
+
+```powershell
+Expand-Archive -Path CIVET_experiment_evidence.zip -DestinationPath evidence
+```
+
+Absolute local checkout paths in that zip are replaced with `REDACTED_LOCAL_CHECKOUT`. The original `results/formal` directory was not edited, and the numeric results were not changed. `REDACTION.txt` inside the zip states that. A redacted file can have different bytes from the original, so its SHA256 can differ from the hash recorded in the original provenance. Do not describe an original provenance hash as the hash of the redacted copy. Rebuild the zip with `scripts/pack_experiment_evidence.py` only on the machine that still has the original directory.
+
+Publishing this Git history will also publish the author email stored in the commits. That address is not repeated here, and the history has not been rewritten. Confirm that exposure before creating a public remote.
 
 A formal `bench` command checks `docs/formal_release_approval.json` against the current Git commit, the `src/civet` tree hash, the lock file, and the requested config hashes. The approval used for the completed runs belongs to this checkout and to commit `8a8b162826ac975579e402906cb14d152e8a6b65` for E4, E5, and E10. Copying that file to another machine does not authorize a new run. The result documents are at checkpoint `509ec13`. Independent human review remains `NOT_PERFORMED`.
 

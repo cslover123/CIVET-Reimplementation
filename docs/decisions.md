@@ -570,4 +570,12 @@ E2 和 E3 没有运行。正式准备仍是 `NOT_READY`，Formal Core 仍是 `NO
 - 来源：Phase 26。不重跑正式实验，不改检索数学，不开启生产剪枝。
 - 决定：小型 GAP 处理后前缀随仓库分发，并保留 CC BY 4.0 归属。原始 UCI zip 继续忽略。`--preset all` 不能覆盖已发布 workload，所以 README 不再把它写成首次安装步骤。`results/formal` 的原始目录不修改；可分发副本是脱敏路径后的 `CIVET_experiment_evidence.zip`。
 
-完整 pytest 的两个失败保留为真实结果。它们检查的是当前仓库里的 Git HEAD 和批准文件，不是匹配错误。批准文件仍然不进入它所证明的 commit，也不进入这个 release commit。没有创建远程仓库，没有 push。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。
+完整 pytest 的两个失败保留为当时的真实结果。它们检查的是当前仓库里的 Git HEAD 和批准文件，不是匹配错误。批准文件仍然不进入它所证明的 commit，也不进入这个 release commit。没有创建远程仓库，没有 push。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。
+
+## ADR-REL-002 正式门禁测试与仓库状态隔离
+
+- 日期：2026-11-29
+- 来源：Phase 26.1。不重跑正式实验，不改检索数学，不开启生产剪枝，不放宽 `formal_release_status`。
+- 决定：两个门禁测试在 pytest 临时目录中的独立 Git 仓库里构造无 HEAD、无批准文件和批准身份不匹配。测试不再依赖当前仓库没有 HEAD、也没有批准文件。真实 HEAD、提交历史和批准文件都不删除、不移动。
+
+完整 pytest 在 `b13d7fd5762976db23b2ee96aabc5af55c417117` 上是 0 failed，409 passed，1 skipped，1 warning，295.53 秒。`CIVET_experiment_evidence.zip` 仍是 1,268,761 字节，SHA256 `e0329c2804aca4b9aaaa6cb34544768899ae5462f7775fafbf98f1515984b290`。脱敏替换了本地路径，因此脱敏文件的哈希可以不同于原始 provenance 哈希。Git 历史中的作者邮箱会随公开仓库可见；没有重写历史。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。

@@ -32,5 +32,6 @@
 | 2026-11-29 | E4、E5、E10 和 EXP-004 图表 | `8a8b162826ac975579e402906cb14d152e8a6b65`，`docs/scalability_results.md`，`docs/length_range_results.md`，`docs/real_query_case.md`，`docs/final_experiment_summary.md`，`figures/` | 负责人已授权本地 commit 和正式运行。没有独立组员复核。生产剪枝仍关闭 |
 | 2026-11-29 | DOC-001 至 DOC-003 初稿：README、英文报告、视频脚本；E10 重叠字段和图表边距 | `README.md`，`docs/report.md`，`docs/report_evidence.md`，`docs/architecture.svg`，`docs/video_script.md`，`docs/video_demo_steps.md`，`docs/submission_checklist.md` | 初稿。没有独立组员复核。没有录制视频，没有提交课程作业 |
 | 2026-11-29 | 本地 release checkpoint：完整 pytest、smoke、数据校验和脱敏证据包 | `docs/release_checkpoint.md`，`CIVET_experiment_evidence.zip`，`data/processed/gap_uci/ATTRIBUTION.md` | 没有独立组员复核。没有 push，没有创建远程仓库 |
+| 2026-11-29 | 正式门禁测试改为临时仓库隔离，并记录 0 failed 的完整 pytest | `b13d7fd5762976db23b2ee96aabc5af55c417117`，`tests/test_bench.py` | 没有独立组员复核。没有 push，没有重写历史，没有重跑正式实验 |
 
 课程贡献声明以后只能从这类记录整理。当前没有可填写的个人比例。
