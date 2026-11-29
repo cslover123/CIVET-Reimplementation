@@ -28,7 +28,7 @@ E5 moves from 84337 candidates at [32,48] to 163449 at [32,64]. Both query time 
 
 E9, judged on three seeds: rho=0.95 widens Block and Envelope means, raises the median of sqrt(LB2) from 0 to about 0.28–0.32, and leaves the median exact distance of the same sampled candidates near 1.41. Tightness therefore rises because the numerator rises, not because the sampled denominator shrinks. The true nearest-neighbor distance does fall. The fraction of samples with LB2=0 falls from about 0.74–0.77 to about 0.09–0.11. Formal search still evaluates all 163449 candidates.
 
-E10 Top-5 is the table in `docs/real_query_case.md`. The recorded source window is not one of the five matches.
+E10 Top-5 is the table in `docs/real_query_case.md`. None of the five matches is an exact copy of the source window [277, 323). Rank 1 overlaps that window by 45 samples, and Rank 2 overlaps it by 42 samples. Ranks 3–5 do not overlap it.
 
 ## Figures
 

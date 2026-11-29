@@ -36,6 +36,10 @@
 | E5 Length range | COMPLETED_PENDING_REVIEW |
 | E10 Real query | COMPLETED_PENDING_REVIEW |
 | EXP-004 Figures | COMPLETED_PENDING_REVIEW |
+| DOC-001 README | DRAFT_PENDING_REVIEW |
+| DOC-002 Report | DRAFT_PENDING_REVIEW |
+| DOC-003 Video | SCRIPT_ONLY |
+| Release checkpoint | LOCAL_ONLY |
 
 PAPER-001 还没有第二位成员签字，所以不能标成 DONE。API Freeze = NOT_FROZEN。Independent Human Review = NOT_PERFORMED。Review Mode = SINGLE_OWNER。MATH-001 Independent Oracle Cross-Validation = PASSED。DATA-001 Independent Candidate Validation = PASSED。这两项来自 BASELINE-001，并在 BASELINE-002 的逐对近并列诊断和随机数值样本上再次通过。它们不是人工签字，也不把 MATH-001、DATA-001、PAPER-001、API-001、BASELINE-001、BASELINE-002 或 UPAA-001 标成 DONE。Production Pruning Path = IMPLEMENTED_GATED。Production Certified Pruning = DISABLED_UNCERTIFIED_ENVIRONMENT。Conditional Pruning Path Tests = PASSED_ON_TESTED_INPUTS。Runtime Environment Certification = PENDING。Optimization Status = PENDING。No False Dismissals 仍未对所有输入证明。INDEX-001 的 Block 表示、INDEX-002 的 SAX/invSAX 和 INDEX-003 的紧凑 Envelope 都已实现并测试，等待人工复核，不能标成 DONE。UPAA-002 的条件误差界已写下，运行环境认证仍是 PENDING。Oracle 的 Decimal 精度上限是 200 位，不是任意精度证明。公式没有改。`guard_d2` 没有改。E6、EXT-001 最低矩阵、E4、E5 和 E10 已经实际运行，生产剪枝仍是 0。详细数字在 `docs/ablation_results.md`、`docs/distribution_study_results.md`、`docs/scalability_results.md`、`docs/length_range_results.md`、`docs/real_query_case.md` 和 `docs/final_experiment_summary.md`。50k、100k、`[32,96]` 和 Algorithm 2 没有运行。
 
@@ -723,3 +727,15 @@ E6 两个 run 共 200 行查询、20 个 worker、200 行匹配，全部通过�
 E4/E5/E10 的 commit 是 `8a8b162826ac975579e402906cb14d152e8a6b65`。源码树哈希与 E9 相同。`formal_release_status()` 在运行前对这六份配置返回 `ready=true`。Independent Human Review 仍是 `NOT_PERFORMED`。
 
 E4 三个规模的候选数是 31449、163449、658449。E5 是 84337 和 163449。E10 Top-5 在两次重复和两种方法上一致。全部成功行的剪枝计数为 0。20k 在实测外推低于规模门槛后才运行。累计正式墙钟 1388.248 秒。六次 E9 `bind_failed` 仍保留，不计入成功矩阵。图由 `scripts/make_figures.py` 从原始 CSV 生成。50k、100k、`[32,96]` 和 Algorithm 2 没有运行。
+
+## DOC-001 至 DOC-003 初稿
+
+E10 的 `exact_source_match` 与半开区间重叠分开记录。Rank 1 重叠 45 点，Rank 2 重叠 42 点，都不是完全相同的来源窗口。针对性测试是 `pytest tests/test_formal_stats.py -q --tb=short`，退出码 0，6 passed。正式 match CSV 没有改，E10 没有重跑。
+
+F1–F8 用同一批原始 CSV 重新生成。保存时包含标题边距。`docs/report.md`、`docs/report_evidence.md`、`README.md`、`docs/video_script.md` 和 `docs/video_demo_steps.md` 是初稿。视频没有录制，仓库没有 push，课程作业没有提交。
+
+## 本地 release checkpoint
+
+完整 pytest 是 `.venv\Scripts\python.exe -m pytest -o addopts= -q -rs --tb=line`。结果是 2 failed，407 passed，1 skipped，1 warning，177.76 秒。两个失败来自对当前仓库的正式门禁断言：仓库已有 HEAD，并且磁盘上有未纳入本次 commit 的 `docs/formal_release_approval.json`。检索测试没有失败。
+
+`civet.cli validate --config configs/smoke.json` 返回 `status=ok candidate_count=692 queries=6`。小型 benchmark 写入 `results/pilot`。`generate_queries.py --preset all` 在已有 workload 上停止，没有改查询文件。16 份 manifest 的 SHA256 校验通过。证据压缩包是仓库根目录的 `CIVET_experiment_evidence.zip`，1,268,761 字节，SHA256 `e0329c2804aca4b9aaaa6cb34544768899ae5462f7775fafbf98f1515984b290`。原始 `results/formal` 没有改。没有 push。

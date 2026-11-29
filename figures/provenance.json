@@ -605,6 +605,6 @@
         "sha256": "476454c4af87d31195c670cecfe67945c506669f4464ba46699cd2eee575fd20"
       }
     ],
-    "statistic": "Repeat 0 exhaustive Top-5. The query is scaled to each candidate length by Definition 4 and both series are population z-normalized. Timestamp is the series start plus start index minutes because the stored prefix has a 60-second grid and no recorded gap."
+    "statistic": "Repeat 0 exhaustive Top-5. The query is scaled to each candidate length by Definition 4 and both series are population z-normalized. Timestamp is the series start plus start index minutes because the stored prefix has a 60-second grid and no recorded gap. source_overlap counts the positive-length intersection of half-open windows on the same series. exact_source_match also requires the same start and length."
   }
 ]

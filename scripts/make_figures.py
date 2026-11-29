@@ -132,7 +132,7 @@ def save(figure: plt.Figure, stem: str) -> list[str]:
     paths = []
     for suffix in ("png", "pdf"):
         target = FIGURES / f"{stem}.{suffix}"
-        figure.savefig(target, dpi=300 if suffix == "png" else None)
+        figure.savefig(target, dpi=300 if suffix == "png" else None, bbox_inches="tight", pad_inches=0.22)
         paths.append(str(target.relative_to(ROOT)).replace("\\", "/"))
     plt.close(figure)
     return paths
@@ -177,7 +177,7 @@ def make_f1(runs: list[dict[str, object]]) -> dict[str, object]:
         "SYN": (select(runs, "e2_syn_5k.json"), select(runs, "e3_syn_5k.json")),
         "GAP": (select(runs, "e2_gap_5k.json"), select(runs, "e3_gap_5k.json")),
     }
-    figure, axes = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    figure, axes = plt.subplots(1, 2, figsize=(10.8, 4.8))
     e2_methods = ["exhaustive", "envelope", "usi"]
     e2 = {}
     for label, (core, _) in panels.items():
@@ -191,7 +191,8 @@ def make_f1(runs: list[dict[str, object]]) -> dict[str, object]:
             e3[(label, method)] = query_summary(core, method)
     grouped_bars(axes[1], list(panels), ["exhaustive", "usi"], e3)
     axes[1].set_title("E3, K=10")
-    figure.suptitle("Core query time: median of repeats, then median across 20 queries", y=1.02)
+    figure.suptitle("Core query time: median of repeats, then median across 20 queries")
+    figure.tight_layout()
     paths = save(figure, "f1_core_latency")
     inputs = []
     for pair in panels.values():
@@ -206,7 +207,7 @@ def make_f2(runs: list[dict[str, object]]) -> dict[str, object]:
         ("5,000", select(runs, "e4_syn_5k.json")),
         ("20,000", select(runs, "e4_syn_20k.json")),
     ]
-    figure, axes = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    figure, axes = plt.subplots(1, 2, figsize=(10.8, 4.8))
     x = np.arange(len(chosen))
     for method in ("exhaustive", "usi"):
         medians, lower, upper = [], [], []
@@ -232,7 +233,8 @@ def make_f2(runs: list[dict[str, object]]) -> dict[str, object]:
     axes[1].set_xlabel("Series length N")
     axes[1].set_ylabel("Build time (ms)")
     axes[1].set_title("USI build time")
-    figure.suptitle("E4 scalability on one shared SYN workload", y=1.02)
+    figure.suptitle("E4 scalability on one shared SYN workload")
+    figure.tight_layout()
     paths = save(figure, "f2_scalability")
     inputs = []
     for _, run in chosen:
@@ -254,6 +256,7 @@ def make_f3(runs: list[dict[str, object]]) -> dict[str, object]:
     grouped_bars(axis, labels, ["exhaustive", "usi"], summaries)
     axis.set_xlabel("Candidate length range")
     axis.set_title("E5 query time on the same 10 GAP queries")
+    figure.tight_layout()
     paths = save(figure, "f3_length_range")
     inputs = []
     for _, run in chosen:
@@ -264,7 +267,7 @@ def make_f3(runs: list[dict[str, object]]) -> dict[str, object]:
 def make_f4(runs: list[dict[str, object]]) -> dict[str, object]:
     e6 = [("SYN", select(runs, "e6_syn_5k.json")), ("GAP", select(runs, "e6_gap_5k.json"))]
     methods = ["pair", "block", "envelope", "usi"]
-    figure, axes = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    figure, axes = plt.subplots(1, 2, figsize=(10.8, 4.8))
     width = 0.18
     positions = np.arange(len(e6))
     for index, method in enumerate(methods):
@@ -284,7 +287,8 @@ def make_f4(runs: list[dict[str, object]]) -> dict[str, object]:
         axis.set_ylabel(ylabel)
         axis.set_title(title)
         axis.legend(frameon=False)
-    figure.suptitle("E6 index cost with production pruning off", y=1.02)
+    figure.suptitle("E6 index cost with production pruning off")
+    figure.tight_layout()
     paths = save(figure, "f4_index_cost")
     inputs = []
     for _, run in e6:
@@ -300,9 +304,10 @@ def make_f5(runs: list[dict[str, object]]) -> dict[str, object]:
     for label, run in chosen:
         for method in methods:
             summaries[(label, method)] = query_summary(run, method)
-    figure, axis = plt.subplots(figsize=(8.2, 4.4))
+    figure, axis = plt.subplots(figsize=(8.6, 4.8))
     grouped_bars(axis, labels, methods, summaries)
     axis.set_title("E6 ablation: structure cost, pruning counts are zero")
+    figure.tight_layout()
     paths = save(figure, "f5_ablation")
     inputs = []
     for _, run in chosen:
@@ -337,16 +342,18 @@ def make_f6(runs: list[dict[str, object]]) -> dict[str, object]:
         evaluated.append(float(np.median(ratios)))
         pruned.append(float(np.median(prune_values)))
         inputs.extend(run_files(run))
-    figure, axis = plt.subplots(figsize=(12.5, 4.8))
+    figure, axis = plt.subplots(figsize=(13.2, 5.4))
     x = np.arange(len(labels))
     axis.bar(x - 0.18, evaluated, width=0.36, color="#4C4C4C", label="exact_evaluated / C")
     axis.bar(x + 0.18, pruned, width=0.36, color="#C44E52", label="five prune counts / C")
     axis.scatter(x + 0.18, pruned, color="#C44E52", s=16, zorder=3)
-    axis.set_xticks(x, labels, fontsize=7)
+    axis.set_xticks(x, labels, fontsize=8)
+    axis.tick_params(axis="x", pad=2)
     axis.set_ylim(0, 1.15)
     axis.set_ylabel("Fraction of candidates")
     axis.set_title("Formal runs evaluated every candidate; production pruning stayed at zero")
     axis.legend(frameon=False)
+    figure.tight_layout()
     paths = save(figure, "f6_correctness")
     return {"figure": "F6", "paths": paths, "inputs": inputs, "statistic": "Each bar is the median across successful query rows in that run. The red series is the sum of the five prune counters divided by C."}
 
@@ -362,7 +369,7 @@ def make_f7() -> dict[str, object]:
         "Envelope width": "envelope_width_mean",
         "NN distance": "nearest_distance_median",
     }
-    figure, axes = plt.subplots(2, 3, figsize=(11.2, 7.2))
+    figure, axes = plt.subplots(2, 3, figsize=(11.4, 7.6))
     seeds = sorted(by_seed)
     for axis, (title, field) in zip(axes[0], metrics.items()):
         for seed in seeds:
@@ -393,8 +400,8 @@ def make_f7() -> dict[str, object]:
     axes[1][2].set_xticks([0, 0.95], ["0", "0.95"])
     axes[1][2].set_ylim(0, 1)
     axes[1][2].legend(frameon=False, fontsize=8)
-    figure.subplots_adjust(hspace=0.45, wspace=0.28)
-    figure.suptitle("E9 paired seeds; boxes pool samples and are not independent datasets", y=0.98)
+    figure.suptitle("E9 paired seeds; boxes pool samples and are not independent datasets")
+    figure.tight_layout()
     paths = save(figure, "f7_distribution")
     return {
         "figure": "F7",
@@ -438,7 +445,14 @@ def make_f8(runs: list[dict[str, object]]) -> dict[str, object]:
         axis.set_ylabel("z-normalized value")
         if int(row["rank"]) == 1:
             axis.legend(frameon=False)
-        overlap = int(row["series_id"]) == int(query_record["source_series_id"]) and start == int(query_record["source_start"]) and length == int(query_record["source_length"])
+        relation = stats.source_window_relation(
+            int(row["series_id"]),
+            start,
+            length,
+            int(query_record["source_series_id"]),
+            int(query_record["source_start"]),
+            int(query_record["source_length"]),
+        )
         case_rows.append(
             {
                 "rank": int(row["rank"]),
@@ -447,15 +461,17 @@ def make_f8(runs: list[dict[str, object]]) -> dict[str, object]:
                 "length": length,
                 "distance": distance,
                 "start_time": stamp.strftime("%Y-%m-%d %H:%M:%S"),
-                "source_overlap": overlap,
+                "exact_source_match": relation["exact_source_match"],
+                "source_overlap": relation["source_overlap"],
+                "source_overlap_points": relation["source_overlap_points"],
                 "query_raw": json.dumps(query.tolist()),
                 "candidate_raw": json.dumps(candidate.tolist()),
                 "query_z": json.dumps(scaled.tolist()),
                 "candidate_z": json.dumps(normalized.tolist()),
             }
         )
-    figure.subplots_adjust(hspace=0.55, top=0.94)
     figure.suptitle("E10 actual Top-5 shapes, GAP query 1")
+    figure.tight_layout()
     paths = save(figure, "f8_real_query")
     write_csv(FIGURES / "e10_matches.csv", [{key: value for key, value in row.items() if key not in {"query_raw", "candidate_raw", "query_z", "candidate_z"}} for row in case_rows])
     (FIGURES / "e10_case.json").write_text(json.dumps(case_rows, indent=2) + "\n", encoding="utf-8")
@@ -463,7 +479,7 @@ def make_f8(runs: list[dict[str, object]]) -> dict[str, object]:
         "figure": "F8",
         "paths": paths,
         "inputs": run_files(run) + [file_record(ROOT / "data/queries/gap_core/query_000001.npy"), file_record(ROOT / manifest["series"][0]["path"])],
-        "statistic": "Repeat 0 exhaustive Top-5. The query is scaled to each candidate length by Definition 4 and both series are population z-normalized. Timestamp is the series start plus start index minutes because the stored prefix has a 60-second grid and no recorded gap.",
+        "statistic": "Repeat 0 exhaustive Top-5. The query is scaled to each candidate length by Definition 4 and both series are population z-normalized. Timestamp is the series start plus start index minutes because the stored prefix has a 60-second grid and no recorded gap. source_overlap counts the positive-length intersection of half-open windows on the same series. exact_source_match also requires the same start and length.",
     }
 
 

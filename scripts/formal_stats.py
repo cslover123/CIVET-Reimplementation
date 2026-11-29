@@ -91,6 +91,34 @@ def zero_fraction(values: list[float]) -> float | None:
     return float(sum(value == 0.0 for value in values) / len(values))
 
 
+def source_window_relation(
+    series_id: int,
+    start: int,
+    length: int,
+    source_series_id: int,
+    source_start: int,
+    source_length: int,
+) -> dict[str, bool | int]:
+    """Compare a match window with the recorded query source window.
+
+    Both windows are half-open. ``source_overlap`` is true when the same series
+    has a positive-length intersection. ``exact_source_match`` additionally
+    requires the same start and length.
+    """
+    if min(length, source_length) < 0:
+        raise ValueError("window length is negative")
+    exact = series_id == source_series_id and start == source_start and length == source_length
+    if series_id != source_series_id:
+        points = 0
+    else:
+        points = max(0, min(start + length, source_start + source_length) - max(start, source_start))
+    return {
+        "exact_source_match": exact,
+        "source_overlap": points > 0,
+        "source_overlap_points": points,
+    }
+
+
 def project_scale(measured_s: float, candidate_ratio: float, safety: float = 2.0) -> float:
     """Linear extrapolation with the required safety factor. The result is seconds."""
     if measured_s < 0.0 or candidate_ratio < 0.0 or safety < 1.0:

@@ -56,5 +56,22 @@ def test_squared_bound_is_converted_before_a_ratio():
     assert stats.zero_fraction([0.0, 0.0, 2.0]) == 2.0 / 3.0
 
 
+def test_source_overlap_uses_half_open_intersection():
+    relation = stats.source_window_relation
+    exact = relation(1, 277, 46, 1, 277, 46)
+    assert exact == {"exact_source_match": True, "source_overlap": True, "source_overlap_points": 46}
+    rank1 = relation(1, 278, 46, 1, 277, 46)
+    assert rank1["exact_source_match"] is False
+    assert rank1["source_overlap"] is True
+    assert rank1["source_overlap_points"] == 45
+    rank2 = relation(1, 273, 46, 1, 277, 46)
+    assert rank2["source_overlap_points"] == 42
+    adjacent = relation(1, 323, 10, 1, 277, 46)
+    assert adjacent == {"exact_source_match": False, "source_overlap": False, "source_overlap_points": 0}
+    other_series = relation(2, 277, 46, 1, 277, 46)
+    assert other_series["source_overlap"] is False
+    assert other_series["source_overlap_points"] == 0
+
+
 def test_scale_projection_applies_the_safety_factor():
     assert stats.project_scale(10.0, 658449 / 163449, 2.0) == 10.0 * (658449 / 163449) * 2.0

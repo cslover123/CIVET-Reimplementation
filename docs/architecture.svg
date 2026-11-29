@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="220" viewBox="0 0 1100 220">
+  <rect width="1100" height="220" fill="#ffffff"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f1f1f">
+    <rect x="16" y="36" width="128" height="72" rx="6" fill="#f4f4f4" stroke="#4c4c4c"/>
+    <text x="80" y="66" text-anchor="middle">Data and</text>
+    <text x="80" y="84" text-anchor="middle">manifests</text>
+    <rect x="168" y="36" width="128" height="72" rx="6" fill="#f4f4f4" stroke="#4c4c4c"/>
+    <text x="232" y="66" text-anchor="middle">Query</text>
+    <text x="232" y="84" text-anchor="middle">preparation</text>
+    <rect x="320" y="36" width="140" height="72" rx="6" fill="#e8f1fb" stroke="#1f77b4"/>
+    <text x="390" y="66" text-anchor="middle">Distance and</text>
+    <text x="390" y="84" text-anchor="middle">UPAA</text>
+    <rect x="484" y="36" width="120" height="72" rx="6" fill="#e7f6e7" stroke="#2ca02c"/>
+    <text x="544" y="66" text-anchor="middle">Block</text>
+    <text x="544" y="84" text-anchor="middle">construction</text>
+    <rect x="628" y="36" width="140" height="72" rx="6" fill="#fff1e6" stroke="#ff7f0e"/>
+    <text x="698" y="66" text-anchor="middle">Envelope</text>
+    <text x="698" y="84" text-anchor="middle">grouping</text>
+    <rect x="792" y="36" width="120" height="72" rx="6" fill="#f4eaf8" stroke="#9467bd"/>
+    <text x="852" y="66" text-anchor="middle">Static USI</text>
+    <text x="852" y="84" text-anchor="middle">prefix tree</text>
+    <rect x="936" y="36" width="148" height="72" rx="6" fill="#f4f4f4" stroke="#4c4c4c"/>
+    <text x="1010" y="66" text-anchor="middle">Top-K and</text>
+    <text x="1010" y="84" text-anchor="middle">validation</text>
+    <g stroke="#4c4c4c" fill="#4c4c4c">
+      <line x1="144" y1="72" x2="168" y2="72"/><polygon points="168,72 160,68 160,76"/>
+      <line x1="296" y1="72" x2="320" y2="72"/><polygon points="320,72 312,68 312,76"/>
+      <line x1="460" y1="72" x2="484" y2="72"/><polygon points="484,72 476,68 476,76"/>
+      <line x1="604" y1="72" x2="628" y2="72"/><polygon points="628,72 620,68 620,76"/>
+      <line x1="768" y1="72" x2="792" y2="72"/><polygon points="792,72 784,68 784,76"/>
+      <line x1="912" y1="72" x2="936" y2="72"/><polygon points="936,72 928,68 928,76"/>
+    </g>
+    <text x="550" y="150" text-anchor="middle" font-size="14">In-memory Python, NumPy, and Numba path. Formal search evaluates every candidate.</text>
+    <text x="550" y="174" text-anchor="middle" font-size="13">Seed search and refinement still run, but production pruning stays disabled.</text>
+  </g>
+</svg>

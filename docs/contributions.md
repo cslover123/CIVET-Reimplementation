@@ -30,5 +30,7 @@
 | 2026-11-28 | EXP-002：单人执行模式、本地 checkpoint，以及正式 E2/E3 | `96505de01cafc7e00123e9df540972a986b4bb61`，`docs/formal_release_approval.json`，`results/formal/20261128T140209Z_8b1c2588_cd11d4bb`，`results/formal/20261128T140408Z_9e35e963_2bb7ab8d`，`results/formal/20261128T140628Z_9daf2644_7a038541`，`results/formal/20261128T140828Z_2de49a1e_2c628dfe` | 负责人确认 `FUNCTIONAL_NO_PRUNING` 和单人执行。没有独立组员复核。E2/E3 本地跑完，结果待审 |
 | 2026-11-29 | E6 与 EXT-001：配对 AR(1)、离线宽度和紧致度诊断，以及正式 E6/E9 | `1634b710ff41bc549937db09b0db4c0f862c4051`，`33bdda8ee59ebefa10b6a3b140cb5bd0ee0e9e0d`，`docs/ablation_results.md`，`docs/distribution_study_results.md`，`results/formal/e6_run_index.json`，`results/formal/e9_run_index.json` | 负责人已授权本阶段本地 commit 和正式运行。没有独立组员复核。生产剪枝仍关闭 |
 | 2026-11-29 | E4、E5、E10 和 EXP-004 图表 | `8a8b162826ac975579e402906cb14d152e8a6b65`，`docs/scalability_results.md`，`docs/length_range_results.md`，`docs/real_query_case.md`，`docs/final_experiment_summary.md`，`figures/` | 负责人已授权本地 commit 和正式运行。没有独立组员复核。生产剪枝仍关闭 |
+| 2026-11-29 | DOC-001 至 DOC-003 初稿：README、英文报告、视频脚本；E10 重叠字段和图表边距 | `README.md`，`docs/report.md`，`docs/report_evidence.md`，`docs/architecture.svg`，`docs/video_script.md`，`docs/video_demo_steps.md`，`docs/submission_checklist.md` | 初稿。没有独立组员复核。没有录制视频，没有提交课程作业 |
+| 2026-11-29 | 本地 release checkpoint：完整 pytest、smoke、数据校验和脱敏证据包 | `docs/release_checkpoint.md`，`CIVET_experiment_evidence.zip`，`data/processed/gap_uci/ATTRIBUTION.md` | 没有独立组员复核。没有 push，没有创建远程仓库 |
 
 课程贡献声明以后只能从这类记录整理。当前没有可填写的个人比例。

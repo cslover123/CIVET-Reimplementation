@@ -1,0 +1,128 @@
+# CIVET course reimplementation
+
+Partial functional reimplementation of exact variable-length subsequence matching from Xiong et al., CIVET, *Proceedings of the VLDB Endowment* 17(9):2123–2135, 2024, DOI [10.14778/3665844.3665845](https://doi.org/10.14778/3665844.3665845).
+
+This repository implements the Euclidean-distance path in Python, NumPy, and Numba. It builds an in-memory static index and checks Top-K results against a canonical exhaustive reference. It does not reproduce the authors' C++ system, their reported speedups, or a certified production pruning path.
+
+## Scope
+
+Implemented:
+
+- Uniform scaling by the ceiling-index rule, population z-normalization, and length-normalized Euclidean distance.
+- Integer UPAA segmentation and conservative lower-bound code used by tests.
+- Block partitions, invSAX envelope groups, and a static USI prefix tree.
+- Deterministic Top-K search with seed search and refinement.
+- Synthetic random-walk data, a UCI household-power prefix, fixed query manifests, and a benchmark harness.
+- Formal runs E2–E6, E9, E10, and E4/E5 under `FUNCTIONAL_NO_PRUNING`.
+
+Not supported or not enabled:
+
+- Production certified pruning. `environment_certified()` stays false, and the formal runs evaluate every candidate.
+- Algorithm 2, the enhanced start-position filter.
+- DTW, approximate search, and a disk-resident index.
+- The authors' GAP 10M file, the paper's full hardware setting, and a direct timing comparison with their C++ binary.
+- A portable formal-release approval. The local approval file is bound to one checkout and one commit.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/civet/` | Distance, UPAA, bounds, blocks, envelopes, USI, search, data, and the benchmark harness |
+| `tests/` | Correctness and harness tests |
+| `configs/` | Smoke and formal experiment configs |
+| `scripts/` | Data preparation, query generation, figure generation |
+| `data/manifests/` | Dataset identity files |
+| `data/processed/syn_rw/` | Published synthetic prefixes that are small enough to keep |
+| `data/queries/` | Fixed query arrays and workload manifests |
+| `docs/` | Contracts, result notes, and the report draft |
+| `figures/` | F1–F8 figures and their provenance |
+| `results/formal/` | Raw formal CSVs. This directory is gitignored |
+
+## Tested environment
+
+The recorded host is a Windows 11 machine (build 10.0.26300) with an Intel Core i7-12700H and 32 GB RAM, as stated in the project specification and the runtime audit. Formal timing used one worker and these variables set to `1`: `OMP_NUM_THREADS`, `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, and `NUMBA_NUM_THREADS`. Numba uses `fastmath=False`.
+
+Locked versions in `requirements-lock.txt` include Python 3.11.9, NumPy 1.26.4, Numba 0.60.0, SciPy 1.13.1, matplotlib 3.9.2, psutil 6.0.0, pytest 8.3.3, and Hypothesis 6.112.0.
+
+## Installation
+
+From the repository root in PowerShell:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+.\.venv\Scripts\python.exe -m pip install -e . --no-deps
+```
+
+The lock file was frozen against the Aliyun PyPI mirror recorded in its header. Another index can resolve the same pins, but this README does not claim that a different index was tested.
+
+## First run
+
+```powershell
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+$env:OPENBLAS_NUM_THREADS='1'
+$env:NUMBA_NUM_THREADS='1'
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m civet.cli validate --config configs/smoke.json
+.\.venv\Scripts\python.exe -m civet.cli bench --config configs/smoke.json --out results/pilot
+```
+
+`validate` checks the config, data identity, and a tiny oracle comparison. `bench` writes a new directory under the given output path. `results/pilot` is not a formal run. The CLI has only `validate` and `bench`, each with `--config`. `bench` also requires `--out`.
+
+The full suite run for this release, with the thread variables above, was:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -o addopts= -q -rs --tb=line
+```
+
+Result: 2 failed, 407 passed, 1 skipped, 1 warning, 177.76 seconds. The skip is the Windows symlink privilege check in `tests/test_data.py`. The warning is the duplicate zip-member warning raised on purpose by `tests/test_real_data.py`. The two failures are `tests/test_bench.py` checks of the live repository: they expect this checkout to have no Git HEAD and no `docs/formal_release_approval.json`. This checkout has both. The approval file is the local record for the completed formal runs and is not part of the release commit. Those two failures are not search mismatches. The 2026-11-28 count of 397 passed is an earlier checkpoint, before this Git history and before that approval file existed.
+
+## Data and queries
+
+The synthetic random-walk prefixes, the six AR(1) series, the tiny fixtures, the fixed query arrays, and the small UCI household-power prefixes are in this tree. Verify them before trusting a checkout:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/verify_shipped_data.py
+```
+
+Each manifest records `processed_sha256`, and `load_store` checks every series file. The household-power arrays are chronological prefixes of Hebrail and Berard, UCI, CC BY 4.0. See `data/processed/gap_uci/ATTRIBUTION.md`. They are not the paper's GAP 10M file. The raw UCI zip is about 20 MB and is not included.
+
+Do not run `scripts/generate_queries.py --preset all` on this tree. The published workloads are already present, and the generator stops with `existing file differs` instead of replacing them. That command can rebuild a 1,000-point prefix from `data/raw/gap_uci` only when the shipped prefix is absent. It is not a byte-for-byte replay of the frozen query files. `scripts/generate_synthetic.py` and `scripts/fetch_gap.py` remain available for a checkout that is missing those inputs. `scripts/prepare_data.py` reads a raw file and is not required when the processed prefixes are already present.
+
+## Formal experiments
+
+Formal output goes to `results/formal`. That directory is gitignored. The shareable copy is `CIVET_experiment_evidence.zip` in the repository root. It contains the same run files, including the six E9 bind failures. Absolute local checkout paths in that zip are replaced with `REDACTED_LOCAL_CHECKOUT`. The original `results/formal` directory was not edited, and the numeric results were not changed. `REDACTION.txt` inside the zip states that. Rebuild the zip with `scripts/pack_experiment_evidence.py` only on the machine that still has the original directory.
+
+A formal `bench` command checks `docs/formal_release_approval.json` against the current Git commit, the `src/civet` tree hash, the lock file, and the requested config hashes. The approval used for the completed runs belongs to this checkout and to commit `8a8b162826ac975579e402906cb14d152e8a6b65` for E4, E5, and E10. Copying that file to another machine does not authorize a new run. The result documents are at checkpoint `509ec13`. Independent human review remains `NOT_PERFORMED`.
+
+Do not rerun the completed formal matrix to refresh the report. The successful runs, their configs, and the result notes are listed in `docs/final_experiment_summary.md`.
+
+## Figures
+
+With `results/formal` present, including the E9 width and tightness CSVs under `results/formal/extension/`:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/make_figures.py
+```
+
+This rewrites `figures/f1` through `figures/f8` as PNG and PDF, plus `figures/summary_stats.csv`, `figures/run_inventory.csv`, `figures/provenance.json`, and the E10 case files. It does not start a benchmark.
+
+## Main findings
+
+Across 18 successful runs there are 1364 query rows and 3540 match rows. Every successful row matches the canonical exhaustive key. Production prune counters are zero. Six earlier E9 bind failures remain on disk and are not part of that success count.
+
+On the E2 core workload the indexed methods are slower than exhaustive at the median. On the later E6 GAP run, envelope and USI query medians are lower than exhaustive, still with zero pruning. The two results are both retained. Envelope and USI logical payloads are smaller than the Block payload; that reduction is not a reduction in process RSS.
+
+The three-seed AR(1) study does not support the expectation that higher autocorrelation would narrow the real envelopes or reduce the number of candidates evaluated. Details are in `docs/distribution_study_results.md`.
+
+## Data, licenses, and references
+
+- Paper: Xiong et al., PVLDB 2024, CC BY-NC-ND 4.0. The local PDF is gitignored.
+- Author repository `https://github.com/CIVET-TS/CIVET` returned HTTP 404 when checked. `https://github.com/hrxiong/CIVET` exposes a GPL-2 `LICENSE` and C/C++ sources. Those sources were not copied or built here.
+- UCI Individual Household Electric Power Consumption, Hebrail and Berard, DOI [10.24432/C58K54](https://doi.org/10.24432/C58K54), CC BY 4.0. This project uses a local prefix, not the paper's GAP 10M file.
+- NumPy, Numba, SciPy, matplotlib, psutil, pytest, and Hypothesis are pinned in `requirements-lock.txt`. License fields recorded at install time are in `docs/sources.md`.
+
+## Known limitations
+
+The implementation is a partial functional reproduction. Certified pruning and Algorithm 2 are absent. Formal absolute times are local Python measurements and are not comparable to the paper's C++ times. The AR(1) conclusion uses three paired seeds. Group names, the course identifier, the repository URL, and the video URL are not filled in this draft.

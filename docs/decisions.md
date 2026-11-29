@@ -555,3 +555,19 @@ E2 和 E3 没有运行。正式准备仍是 `NOT_READY`，Formal Core 仍是 `NO
 正式运行绑定 commit `8a8b162826ac975579e402906cb14d152e8a6b65`。`src/civet` 字节与 E9 相同。E2/E3、E6、E9 的 run 身份不改写。图和汇总从原始 CSV 计算。E6 中部分方法快于 exhaustive、E2 中索引方法慢于 exhaustive，两组都保留。E9 紧致度上升伴随抽样候选上的 sqrt(LB2) 上升，抽样距离中位数基本不变。没有把 6000 个样本当成 6000 次独立实验。
 
 没有运行 50k、100k、`[32,96]` 或 Algorithm 2。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。
+
+## ADR-DOC-001 交付初稿与来源重叠
+
+- 日期：2026-11-29
+- 来源：Phase 25。正式 benchmark 不再运行。Independent Human Review 仍是 `NOT_PERFORMED`。
+- 决定：来源重叠按同一 `series_id` 上两个半开区间的正长度交集计算。完全相同的窗口另用 `exact_source_match`。这个修正只改派生的 E10 案例文件和说明，不改 `results/formal` 里的 rank、距离或坐标。
+
+图表从既有 CSV 重画，统计定义不变。英文 README、报告初稿、证据表和视频脚本进入仓库。正式批准文件仍然只对它绑定的本地 commit 有效，不能写成其他机器的许可。视频、仓库 URL 和课程提交留空。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。
+
+## ADR-REL-001 本地交付检查
+
+- 日期：2026-11-29
+- 来源：Phase 26。不重跑正式实验，不改检索数学，不开启生产剪枝。
+- 决定：小型 GAP 处理后前缀随仓库分发，并保留 CC BY 4.0 归属。原始 UCI zip 继续忽略。`--preset all` 不能覆盖已发布 workload，所以 README 不再把它写成首次安装步骤。`results/formal` 的原始目录不修改；可分发副本是脱敏路径后的 `CIVET_experiment_evidence.zip`。
+
+完整 pytest 的两个失败保留为真实结果。它们检查的是当前仓库里的 Git HEAD 和批准文件，不是匹配错误。批准文件仍然不进入它所证明的 commit，也不进入这个 release commit。没有创建远程仓库，没有 push。`environment_certified()` 仍返回 false。API Freeze 仍是 `NOT_FROZEN`。

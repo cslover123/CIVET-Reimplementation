@@ -21,17 +21,21 @@ from civet.synthetic import publish_random_walk
 from civet.types import LengthRange
 from civet.workload import WorkloadConflict, make_queries, make_tiny_smoke
 
+SYN_1K = "data/manifests/syn_rw-v1-dbbca89f9e3e69d0.json"
 SYN_5K = "data/manifests/syn_rw-v1-6505ce4863da4670.json"
 SYN_20K = "data/manifests/syn_rw-v1-0d2f9b8222177560.json"
 SYN_50K = "data/manifests/syn_rw-v1-9b101f63dc040db1.json"
+GAP_1K = "data/manifests/gap_uci-9f84b46ade8a-a729d5208e3a.json"
 GAP_5K = "data/manifests/gap_uci-9f84b46ade8a-ee70a0a047a0.json"
 GAP_20K = "data/manifests/gap_uci-9f84b46ade8a-8d6bc99b8ba5.json"
 GAP_50K = "data/manifests/gap_uci-9f84b46ade8a-c4ff66779994.json"
 TINY = "data/manifests/tiny_correctness-v1-6317dc63da721bdc.json"
 EXPECTED_PROCESSED = {
+    SYN_1K: "48812e92286b434dbcc8e8532dc95b990169a902c480f318cff645ba290d484f",
     SYN_5K: "77b69439a4e0f8425c54a918bc2be6610200b1afce174f7b3c96d5c2d80793c7",
     SYN_20K: "50c43f84ff4186af79e43b5670f93ada9cacd698ab36326b99dc30c8bfe268a0",
     SYN_50K: "f3a521bd6472b6e46044bf64ca10844e5c900593f117b1c45a07a04e7f0201d7",
+    GAP_1K: "c89126cc9a8b683c79bf7c6e84a6bc1d42b158398eace00d4ccb41be66e8a9d4",
     GAP_5K: "02074dd8395eae7bd936b8e1b9f228f06dbac919c559f609480a0009a746a4e2",
     GAP_20K: "5438f0c94ebe0889141097ab712a0b45317f29abfa67eb6e46601066c59feb48",
     GAP_50K: "cbc9b1771590af5c83e678ffdfc497a76cb2b8c6aa273091f289c59e4d169efa",
@@ -130,6 +134,10 @@ def _publish_one(
 
 def _ensure_prefixes(root: Path) -> tuple[str, str]:
     synthetic = publish_random_walk(root, 1000, 20261125)
+    gap_manifest = root.joinpath(*GAP_1K.split("/"))
+    if gap_manifest.is_file():
+        _checked_manifest(root, GAP_1K)
+        return str(synthetic["manifest_path"]), GAP_1K
     raw = locate_raw(root / "data" / "raw" / "gap_uci", "gap_uci")
     real = prepare_gap(raw, root, 1000)
     return str(synthetic["manifest_path"]), str(real["manifest_path"])

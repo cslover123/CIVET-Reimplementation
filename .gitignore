@@ -28,9 +28,12 @@ data/processed/*
 !data/processed/tiny_correctness_empty/**
 !data/processed/syn_ar1/
 !data/processed/syn_ar1/**
+!data/processed/gap_uci/
+!data/processed/gap_uci/**
 
-# DATA-003 keeps the UCI zip and processed gap_uci or appliances_uci arrays
-# ignored by the rules above. Manifests in data/manifests/ stay visible.
+# The UCI raw zip stays ignored. The small processed gap_uci prefixes are
+# included with the CC BY 4.0 notice in data/processed/gap_uci/ATTRIBUTION.md.
+# appliances_uci remains ignored. Manifests in data/manifests/ stay visible.
 
 # Local benchmark output stays on disk and out of the commit.
 # The planning JSON is not a result dump, so it stays visible.
