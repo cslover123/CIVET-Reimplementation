@@ -49,4 +49,11 @@ The Git commit metadata contains an author email. A public remote would show tha
 
 ## GitHub
 
-This checkpoint is not a course submission. Member names, the course identifier, the repository URL, and the video URL are still blank. Do not push until the owner creates the remote.
+This 2026-11-29 checkpoint is not a course submission. Member names, the course identifier, and the video URL are still blank. The paragraph above describes that checkpoint. A public remote was created later by the owner.
+
+## Commit roles
+
+- Historical formal experiment commits: E2/E3 `96505de01cafc7e00123e9df540972a986b4bb61`, E6 `1634b710ff41bc549937db09b0db4c0f862c4051`, E9 `33bdda8ee59ebefa10b6a3b140cb5bd0ee0e9e0d`, E4/E5/E10 `8a8b162826ac975579e402906cb14d152e8a6b65`.
+- Full-test commit: `b13d7fd5762976db23b2ee96aabc5af55c417117`, with 0 failed, 409 passed, 1 skipped, and 1 warning.
+- Previously published release: `6f79c9b564422df58105b3d275861ce332059740`.
+- The commit that adds this section is a documentation-only organization checkpoint. It does not replace the formal-run commits or the full-test commit, and it does not rebind `docs/formal_release_approval.json`.

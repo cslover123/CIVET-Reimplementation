@@ -1,12 +1,12 @@
 # Report evidence map
 
-This file maps claims in `docs/report.md` to local evidence. It is not an extra experimental result.
+This file maps claims in `docs/drafts/report.md` to local evidence. It is not an extra experimental result. The report file is a historical draft, not the final course submission.
 
 ## Formulas
 
 | Claim | Source |
 |---|---|
-| Ceiling-index scaling, population z-normalization, length-normalized ED | `CIVET_PROJECT_SPEC.md` §7.2, attributed to paper Definitions 4–6. Code: `src/civet/distance.py` |
+| Ceiling-index scaling, population z-normalization, length-normalized ED | `docs/development/CIVET_PROJECT_SPEC.md` §7.2, attributed to paper Definitions 4–6. Code: `src/civet/distance.py` |
 | Example \((0,10,20)\) to lengths 5 and 2 | Spec §7.2. Covered by `tests/test_distance.py` |
 | Integer UPAA edges and the pair bound | Spec §7.4. Code: `src/civet/upaa.py`, `src/civet/bounds.py` |
 | Block rectangle, envelope group, \(\eta=t/(t+1)\) | Spec §7.5, paper Eqs. 10–16 and 22 as used by the spec. Code: `src/civet/blocks.py`, `src/civet/envelopes.py`, `src/civet/usi.py` |

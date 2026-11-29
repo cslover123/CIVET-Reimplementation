@@ -12,7 +12,7 @@ This is a draft checklist for the owner. It is not a claim that the course packa
 - [x] F1–F8 regenerated from the raw CSVs, with PNG, PDF, and `figures/provenance.json`.
 - [x] E10 overlap fields distinguish an exact source window from a partial overlap.
 - [x] English `README.md` with the commands that exist in this tree.
-- [x] English report draft: `docs/report.md`.
+- [x] English report draft: `docs/drafts/report.md`. This is a historical draft, not the final course submission.
 - [x] Evidence map: `docs/report_evidence.md`.
 - [x] Original architecture drawing: `docs/architecture.svg`.
 - [x] Video script and shot list. No recording.

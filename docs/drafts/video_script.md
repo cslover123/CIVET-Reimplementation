@@ -10,7 +10,7 @@ We reimplemented part of CIVET for exact variable-length subsequence matching. T
 
 ## 0:45–1:35 Distance
 
-On screen: a short numeric example from the project notes, then the distance formula in `docs/report.md`.
+On screen: a short numeric example from the project notes, then the distance formula in `docs/drafts/report.md`.
 
 We scale only the query. The ceiling-index rule repeats existing samples. It does not interpolate. For a query of three values scaled to length five, the result is the first value, the second value twice, and the third value twice. Each sequence is then population z-normalized, and the Euclidean distance is divided by the square root of the candidate length. A constant sequence becomes zeros. The distance is not symmetric, because the stored series is never scaled.
 

@@ -4,6 +4,21 @@ Partial functional reimplementation of exact variable-length subsequence matchin
 
 This repository implements the Euclidean-distance path in Python, NumPy, and Numba. It builds an in-memory static index and checks Top-K results against a canonical exhaustive reference. It does not reproduce the authors' C++ system, their reported speedups, or a certified production pruning path.
 
+This is a partial functional reimplementation. Production certified pruning is disabled. Algorithm 2 is not implemented. The formal record has 1364 successful query rows and 3540 match rows. The latest full test run is 409 passed, 0 failed, 1 skipped, 1 warning, on commit `b13d7fd5762976db23b2ee96aabc5af55c417117`. AI assistance and the actual contribution record remain in `docs/contributions.md`. Independent human review was not performed. SYN 20k was used for E4. The 50k prefixes stay because the published manifests and workload compatibility tables name them.
+
+## How to read this repository
+
+| Section | Start here |
+|---|---|
+| Project overview and implementation scope | This file, then `docs/final_experiment_summary.md` |
+| Quick start and correctness validation | Installation and First run below. Audits: `docs/correctness_audit.md`, `docs/runtime_certification.md` |
+| Technical documentation | `docs/README.md` |
+| Experimental results | `docs/final_experiment_summary.md`, `docs/distribution_study_results.md`, `figures/` |
+| Reproducibility and evidence | `CIVET_experiment_evidence.zip` and the Formal experiments section below |
+| Historical development records | `docs/development/` and `docs/drafts/` |
+
+`docs/drafts/` holds historical report and video drafts. It is not the final course report, slides, or video. The owner delivers those separately. Paths inside `docs/development/` are the paths used when those notes were written. `docs/README.md` lists the current locations.
+
 ## Scope
 
 Implemented:
@@ -34,7 +49,9 @@ Not supported or not enabled:
 | `data/manifests/` | Dataset identity files |
 | `data/processed/syn_rw/` | Published synthetic prefixes that are small enough to keep |
 | `data/queries/` | Fixed query arrays and workload manifests |
-| `docs/` | Contracts, result notes, and the report draft |
+| `docs/` | Technical index, contracts, result notes, and evidence map |
+| `docs/development/` | Archived specification, decisions, progress log, and experiment plan |
+| `docs/drafts/` | Historical report, video script, and submission checklist |
 | `figures/` | F1–F8 figures and their provenance |
 | `results/formal/` | Raw formal CSVs. This directory is gitignored |
 
@@ -133,4 +150,4 @@ The three-seed AR(1) study does not support the expectation that higher autocorr
 
 ## Known limitations
 
-The implementation is a partial functional reproduction. Certified pruning and Algorithm 2 are absent. Formal absolute times are local Python measurements and are not comparable to the paper's C++ times. The AR(1) conclusion uses three paired seeds. Group names, the course identifier, the repository URL, and the video URL are not filled in this draft.
+The implementation is a partial functional reproduction. Certified pruning and Algorithm 2 are absent. Formal absolute times are local Python measurements and are not comparable to the paper's C++ times. The AR(1) conclusion uses three paired seeds. Group names, the course identifier, and the video URL are not filled in. The historical draft is `docs/drafts/report.md`.
