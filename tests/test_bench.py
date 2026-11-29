@@ -690,59 +690,71 @@ def _approval(root: Path, config: Path, commit: str, source: str, lock_sha: str,
     return path
 
 
+def _git_init(path: Path) -> None:
+    path.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init"], cwd=path, check=True, env=_git_env(), capture_output=True)
+
+
 def test_formal_gate_rejects_missing_and_mismatched_approval(tmp_path: Path) -> None:
     from civet.bench import _sha256_file, _source_tree_sha, formal_release_status
 
-    status = formal_release_status()
+    no_commit = tmp_path / "no-commit"
+    _git_init(no_commit)
+    status = formal_release_status(no_commit)
     assert status["ready"] is False
     assert "no_head" in status["reasons"]
     assert "missing_approval" in status["reasons"]
-    config = _project(tmp_path)
-    (tmp_path / "src" / "civet").mkdir(parents=True)
-    (tmp_path / "src" / "civet" / "marker.py").write_text("marker = 1\n", encoding="utf-8")
-    lock = tmp_path / "requirements-lock.txt"
+    project = tmp_path / "project"
+    config = _project(project)
+    (project / "src" / "civet").mkdir(parents=True)
+    (project / "src" / "civet" / "marker.py").write_text("marker = 1\n", encoding="utf-8")
+    lock = project / "requirements-lock.txt"
     lock.write_text("fixture\n", encoding="utf-8")
-    (tmp_path / "docs").mkdir()
-    (tmp_path / "docs" / "keep.txt").write_text("tracked\n", encoding="utf-8")
+    (project / "docs").mkdir()
+    (project / "docs" / "keep.txt").write_text("tracked\n", encoding="utf-8")
     env = _git_env()
-    subprocess.run(["git", "init"], cwd=tmp_path, check=True, env=env, capture_output=True)
-    subprocess.run(["git", "add", "-A"], cwd=tmp_path, check=True, env=env, capture_output=True)
-    subprocess.run(["git", "commit", "-m", "fixture"], cwd=tmp_path, check=True, env=env, capture_output=True)
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=tmp_path, check=True, env=env, capture_output=True, text=True).stdout.strip()
-    committed = formal_release_status(tmp_path)
+    subprocess.run(["git", "init"], cwd=project, check=True, env=env, capture_output=True)
+    subprocess.run(["git", "add", "-A"], cwd=project, check=True, env=env, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "fixture"], cwd=project, check=True, env=env, capture_output=True)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=project, check=True, env=env, capture_output=True, text=True).stdout.strip()
+    committed = formal_release_status(project)
     assert committed["ready"] is False
     assert committed["git_commit"] == commit
     assert "missing_approval" in committed["reasons"]
-    approval = _approval(tmp_path, config, commit, _source_tree_sha(tmp_path), _sha256_file(lock), source_override="0" * 64)
-    mismatched = formal_release_status(tmp_path, approval, [config])
+    wrong_commit = _approval(project, config, "0" * 40, _source_tree_sha(project), _sha256_file(lock))
+    mismatched_commit = formal_release_status(project, wrong_commit, [config])
+    assert mismatched_commit["ready"] is False
+    assert "commit_mismatch" in mismatched_commit["reasons"]
+    approval = _approval(project, config, commit, _source_tree_sha(project), _sha256_file(lock), source_override="0" * 64)
+    mismatched = formal_release_status(project, approval, [config])
     assert mismatched["ready"] is False
     assert "source_mismatch" in mismatched["reasons"]
-    project = formal_release_status(ROOT, approval, [config])
-    assert project["ready"] is False
-    assert "test_fixture_cannot_authorize_project" in project["reasons"]
+    live = formal_release_status(ROOT, approval, [config])
+    assert live["ready"] is False
+    assert "test_fixture_cannot_authorize_project" in live["reasons"]
     single = json.loads(approval.read_text(encoding="utf-8"))
-    single["source_tree_sha256"] = _source_tree_sha(tmp_path)
+    single["source_tree_sha256"] = _source_tree_sha(project)
     single["review_mode"] = "SINGLE_OWNER"
     single["independent_human_review"] = "NOT_PERFORMED"
     single["human_review"] = "owner scope confirmation for this temporary repository"
     approval.write_text(json.dumps(single), encoding="utf-8")
-    incomplete = formal_release_status(tmp_path, approval, [config])
+    incomplete = formal_release_status(project, approval, [config])
     assert incomplete["ready"] is False
     assert "missing_owner_scope_acceptance" in incomplete["reasons"]
     single["owner_scope_acceptance"] = "CONFIRMED"
     approval.write_text(json.dumps(single), encoding="utf-8")
-    accepted = formal_release_status(tmp_path, approval, [config])
+    accepted = formal_release_status(project, approval, [config])
     assert accepted["ready"] is True
     assert accepted["review_mode"] == "SINGLE_OWNER"
     assert accepted["independent_human_review"] == "NOT_PERFORMED"
     single["independent_human_review"] = "PASSED"
     approval.write_text(json.dumps(single), encoding="utf-8")
-    claimed = formal_release_status(tmp_path, approval, [config])
+    claimed = formal_release_status(project, approval, [config])
     assert claimed["ready"] is False
     assert "independent_review_not_recorded" in claimed["reasons"]
     lock.unlink()
     approval.write_text(json.dumps({**json.loads(approval.read_text(encoding="utf-8")), "lock_sha256": None}), encoding="utf-8")
-    missing_lock = formal_release_status(tmp_path, approval, [config])
+    missing_lock = formal_release_status(project, approval, [config])
     assert missing_lock["ready"] is False
     assert "missing_lock" in missing_lock["reasons"]
 
@@ -785,14 +797,26 @@ def test_matching_fixture_can_enter_a_temporary_formal_directory(tmp_path: Path)
     assert ledger["consumed_s"] > 0.0
 
 
-def test_formal_gate_stays_closed() -> None:
+def test_formal_gate_stays_closed(tmp_path: Path) -> None:
     from civet.bench import formal_release_status
 
-    status = formal_release_status()
+    project = tmp_path / "closed"
+    _git_init(project)
+    (project / "src" / "civet").mkdir(parents=True)
+    (project / "src" / "civet" / "marker.py").write_text("marker = 1\n", encoding="utf-8")
+    (project / "requirements-lock.txt").write_text("fixture\n", encoding="utf-8")
+    (project / "docs").mkdir()
+    (project / "docs" / "keep.txt").write_text("tracked\n", encoding="utf-8")
+    env = _git_env()
+    subprocess.run(["git", "add", "-A"], cwd=project, check=True, env=env, capture_output=True)
+    subprocess.run(["git", "commit", "-m", "fixture"], cwd=project, check=True, env=env, capture_output=True)
+    status = formal_release_status(project)
     assert status["ready"] is False
+    assert "missing_approval" in status["reasons"]
+    assert "no_head" not in status["reasons"]
     assert status["runtime_certification"] == "PENDING"
     assert status["production_pruning"] == "DISABLED_UNCERTIFIED_ENVIRONMENT"
-    assert not (ROOT / "docs" / "formal_release_approval.json").exists()
+    assert not (project / "docs" / "formal_release_approval.json").exists()
 
 
 def test_formal_fault_and_stand_in_do_not_start(tmp_path: Path) -> None:
