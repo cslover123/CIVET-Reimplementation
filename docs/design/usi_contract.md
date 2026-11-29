@@ -113,7 +113,7 @@ t = floor(cfg.lengths.lo / m)
 LB_node² = t / (m * (t + 1)) * sum(interval_gap²)
 ```
 
-`t` 来自全局 `lo`，不用后代 `min_length`。Envelope 下界仍用该 Envelope 自己的 `min_length`。Pair 和 Block 下界没有改。实现复用 `DecodedBox`、`decoded_box_lb2`、`_down_sum_gap_squares` 和 `_down_ratio_product`。公开入口先核对身份和结构；同一完整性摘要下不重复走整棵树。不调用 `can_prune`，不修改 `GUARD_D2`。数学不等式不加入 guard。包含链和系数论证见 `docs/math.md` §29。
+`t` 来自全局 `lo`，不用后代 `min_length`。Envelope 下界仍用该 Envelope 自己的 `min_length`。Pair 和 Block 下界没有改。实现复用 `DecodedBox`、`decoded_box_lb2`、`_down_sum_gap_squares` 和 `_down_ratio_product`。公开入口先核对身份和结构；同一完整性摘要下不重复走整棵树。不调用 `can_prune`，不修改 `GUARD_D2`。数学不等式不加入 guard。包含链和系数论证见 `docs/design/math.md` §29。
 
 ## 完整性
 
@@ -129,4 +129,4 @@ LB_node² = t / (m * (t + 1)) * sum(interval_gap²)
 
 ## 搜索
 
-SEARCH-002 已经实现内存 best-first seed 和 exact refinement。契约在 `docs/usi_search_contract.md`。裸 `USI` 或手工 EnvelopeTable 仍然不是可信搜索索引。`certified` 仍是 false。Algorithm 2 没有实现。
+SEARCH-002 已经实现内存 best-first seed 和 exact refinement。契约在 `docs/design/usi_search_contract.md`。裸 `USI` 或手工 EnvelopeTable 仍然不是可信搜索索引。`certified` 仍是 false。Algorithm 2 没有实现。

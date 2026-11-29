@@ -1,6 +1,6 @@
 # 正式实验放行清单
 
-本文件说明怎样打开 `results/formal`。它本身不是批准。`docs/formal_release_approval.template.json` 也不是批准，不要把它改名为正式记录后直接使用，也不要填入姓名、日期或 `APPROVED`。
+本文件说明怎样打开 `results/formal`。它本身不是批准。`docs/reproducibility/formal_release_approval.template.json` 也不是批准，不要把它改名为正式记录后直接使用，也不要填入姓名、日期或 `APPROVED`。
 
 ## 当前计算
 

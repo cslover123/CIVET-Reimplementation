@@ -1,6 +1,6 @@
 # CIVET 数学核查笔记
 
-本文件是 PAPER-001 的阅读和手算记录。它服从 `CIVET_PROJECT_SPEC.md`，不构成第二份规范。实现任务仍以规范中的公式、接口和任务卡为准。
+本文件是 PAPER-001 的阅读和手算记录。它服从 `docs/development/CIVET_PROJECT_SPEC.md`，不构成第二份规范。实现任务仍以规范中的公式、接口和任务卡为准。
 
 证据标签：[P] 本次从本地论文读到；[V] 本次从外部资源读到；[D] 规范已有设计决定；[H] 待实验的假设；[U] 未能核实。期刊页码按 PDF 页脚。PDF 第 1 页对应期刊第 2123 页。
 
@@ -169,7 +169,7 @@ invSAX 把每个 SAX 符号从高位到低位、按向量位置交错。论文�
 
 `S_{E_i} = {B_j | (i-1)*ws < j <= min(n, i*ws)}`
 
-是不重叠的连续分组，尾组可以短于 `ws`。同一页正文使用了 sliding window。滑动窗口通常会重叠，公式不会。本项目按公式做不重叠分组，并在 `docs/decisions.md` 记录这个用词差异。
+是不重叠的连续分组，尾组可以短于 `ws`。同一页正文使用了 sliding window。滑动窗口通常会重叠，公式不会。本项目按公式做不重叠分组，并在 `docs/development/decisions.md` 记录这个用词差异。
 
 `L^E` 和 `U^E` 分别是组内 block 上下界的逐分量最小和最大。Envelope 因此覆盖组内每个 block 盒子，block 盒子覆盖组内每个候选的 UPAA。
 
@@ -335,7 +335,7 @@ Algorithm 2 第 4 行写 `bsf`，形参名是 `KThBsf`。[D] 规范把二者视�
 
 ## 18. Known Ambiguities and Implementation Deviations
 
-规范 A01–A11 与本次阅读一致。本次没有新的已批准数学改动。额外记录见 `docs/decisions.md`：envelope 的 sliding 用词、Theorem 3 的严格不等号措辞，以及 Algorithm 2 的 `bsf` 名称。
+规范 A01–A11 与本次阅读一致。本次没有新的已批准数学改动。额外记录见 `docs/development/decisions.md`：envelope 的 sliding 用词、Theorem 3 的严格不等号措辞，以及 Algorithm 2 的 `bsf` 名称。
 
 已确定且不应在实现中改写的偏差：
 
@@ -348,7 +348,7 @@ Algorithm 2 第 4 行写 `bsf`，形参名是 `KThBsf`。[D] 规范把二者视�
 
 | Paper Section | Journal Page | Definition/Equation/Theorem/Algorithm | Mathematical Meaning | Planned Module | Task ID | Verification Method | Evidence Status |
 |---|---:|---|---|---|---|---|---|
-| §2.1 | 2124–2125 | Def. 1, 4, 5, 6; Problem 1 | ED、ceil 缩放、z-normalization、除以 `sqrt(l)`、Top-K | `distance.py`, `oracle.py`, `baseline.py` | MATH-001, BASELINE-001, BASELINE-002 | 第 16 节 A/B；`tests/test_distance.py` | [P] 公式已读。实现和交叉验证状态以 `docs/progress.md` 为准 |
+| §2.1 | 2124–2125 | Def. 1, 4, 5, 6; Problem 1 | ED、ceil 缩放、z-normalization、除以 `sqrt(l)`、Top-K | `distance.py`, `oracle.py`, `baseline.py` | MATH-001, BASELINE-001, BASELINE-002 | 第 16 节 A/B；`tests/test_distance.py` | [P] 公式已读。实现和交叉验证状态以 `docs/development/progress.md` 为准 |
 | §2.1 | 2125 | Def. 2, 3 | cDTW 与 Sakoe–Chiba | `future/dtw` | OPT-001 | 单独 DP oracle | [P] 已读，P2 未做 |
 | §3.1 | 2126 | Def. 7, 8; Thm. 1; Eq. 2–5 | floor 分段和原始 ED 下界 | `upaa.py` | UPAA-001 | `tests/test_upaa.py` 的 Fraction 包含和 Theorem 1 手算 | [P] 分段和点均值已实现。Theorem 1 只在测试中用 Fraction 复核，没有变成 `pair_lb2` |
 | §3.2 | 2126–2127 | Thm. 2; Eq. 6–9 | 原始 ED 的集合盒子 | `bounds.py` | UPAA-002 | 每个成员覆盖 | [P] 已读；不能直接用于 `D_usn` |
@@ -369,7 +369,7 @@ Algorithm 2 第 4 行写 `bsf`，形参名是 `KThBsf`。[D] 规范把二者视�
 2. 是否接受 envelope 公式优先于 sliding window 这个词。
 3. 是否接受 Theorem 3 在 `|S|=l_min` 时仍使用小于等于。
 4. Eq. 14 的帽子已在本地 PDF 第 6 页确认，见第 11 节。不再作为字形待查项。
-5. CP-001、CP-002、CP-003 已有决定，见 `docs/decisions.md`。论文审查当时没有改 `types.py`。UPAA-001 随后只把 `BoundBox` 和 `QueryCache` 改成 bytes 快照。
+5. CP-001、CP-002、CP-003 已有决定，见 `docs/development/decisions.md`。论文审查当时没有改 `types.py`。UPAA-001 随后只把 `BoundBox` 和 `QueryCache` 改成 bytes 快照。
 6. 作者 `main` 树没有 `CMakeLists.txt`，但 README 要求 `cmake . && make`。构建方式仍是 [U]，不阻塞 paper-only 复现。
 
 ## 21. Current API Contract Audit
@@ -396,7 +396,7 @@ Algorithm 2 第 4 行写 `bsf`，形参名是 `KThBsf`。[D] 规范把二者视�
 | 常量、近常量、`guard_d2`、区间下界 | §7.3 [D] | 常量和距离已实现；`guard_d2` 未改 | `tests/test_distance.py` | 样本误差不是误差定理 | 不得据此启用剪枝 |
 | `NumericalError`、`MemoryBudgetExceeded` | §7.3、§17.3、§19.2 | `NumericalError` 由距离模块抛出 | 非有限平方和会触发 | `MemoryBudgetExceeded` 仍无抛出者 | 内存异常留到后续任务 |
 
-`tests/test_types.py` 覆盖配置、冻结、tie、store 和 cache 形状。它不覆盖距离或剪枝。上一阶段的 48 项通过记录不作为本次回归结果；本次结果见 `docs/progress.md`。
+`tests/test_types.py` 覆盖配置、冻结、tie、store 和 cache 形状。它不覆盖距离或剪枝。上一阶段的 48 项通过记录不作为本次回归结果；本次结果见 `docs/development/progress.md`。
 
 ## 22. Exhaustive Top-K
 
@@ -412,7 +412,7 @@ Oracle 与 canonical 在常量查询 `[0,0]` 上仍可能差 1 ULP：当前 Wind
 
 Theorem 1 的实数不等式只在 `tests/test_upaa.py` 里用独立 Fraction 段均值复核。`m=l` 时加权段界与等长 ED² 相等。该测试没有创建 `bounds.py`，也没有执行剪枝。No False Dismissals 尚未证明。
 
-一次运行里的 `nextafter(0, +inf)` 探测只说明当前进程的该次调用方向正确。它不证明所有编译路径都满足 IEEE-754 前提。`guard_d2` 的条件推导见 `docs/numerical_audit.md`。那份推导不把本次进程认证成所有环境都可剪枝。
+一次运行里的 `nextafter(0, +inf)` 探测只说明当前进程的该次调用方向正确。它不证明所有编译路径都满足 IEEE-754 前提。`guard_d2` 的条件推导见 `docs/validation/numerical_audit.md`。那份推导不把本次进程认证成所有环境都可剪枝。
 
 `types.py` 里的 Frozen 是 dataclass 契约用词，不是 API Freeze，也没有第二位组员签字。`SeriesRecord`、`BoundBox` 和 `QueryCache` 的数值缓冲现在由 bytes 持有，普通 `setflags(write=True)` 打不开。ndarray 的 shape、dtype 和 strides 仍可被改写。论文审查表里“只读标志可被重新打开”描述的是当时的 NumPy 自有副本，不是当前 bytes 快照。
 
@@ -420,7 +420,7 @@ Theorem 1 的实数不等式只在 `tests/test_upaa.py` 里用独立 Fraction �
 
 [P] Theorem 1 除以长度后得到项目 pair bound：`floor(l/m)/l * Σ gap_j^2`。Theorem 2 的原始 ED 集合界没有除以长度，不能直接当作 `D_usn` 下界。Theorem 3 使用 `t=floor(min_length/m)` 和系数 `t/(m*(t+1))`。`f(x)=x/(x+1)` 在正数上递增，所以成员长度不短于 `min_length` 时，集合系数不超过该成员的 pair 系数。区间 gap 不超过真实段均值之差。因此集合界不超过该成员的实数 `D^2`。`l = min_length` 时同样成立。
 
-Equation 15–16 的论文路径还要把端点解码到 SAX。Equation 22 还要 iSAX 端点。UPAA-002 只对有限数学盒子做向下舍入。`gap_interval`、`pair_lb2`、`box_lb2` 和 `can_prune` 在 `src/civet/bounds.py`。`can_prune` 使用严格大于，guard 只加一次。完整推导和本次测量见 `docs/numerical_audit.md`。这不是端到端 No False Dismissals。
+Equation 15–16 的论文路径还要把端点解码到 SAX。Equation 22 还要 iSAX 端点。UPAA-002 只对有限数学盒子做向下舍入。`gap_interval`、`pair_lb2`、`box_lb2` 和 `can_prune` 在 `src/civet/bounds.py`。`can_prune` 使用严格大于，guard 只加一次。完整推导和本次测量见 `docs/validation/numerical_audit.md`。这不是端到端 No False Dismissals。
 
 ## 25. Block Grid Completeness and Unique Ownership
 

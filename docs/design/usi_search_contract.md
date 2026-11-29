@@ -136,7 +136,7 @@ pruned_pair = pruned_block = pruned_start = 0
 
 ## 14. 条件正确性
 
-论证见 `docs/math.md` §30。认证关闭时，正确性来自完整枚举和精确评分。已测输入上的 parity 不是全输入证明。
+论证见 `docs/design/math.md` §30。认证关闭时，正确性来自完整枚举和精确评分。已测输入上的 parity 不是全输入证明。
 
 ## 15. 失败
 
@@ -160,7 +160,7 @@ O(V_push * m) + O((V_push + V_pop) * log V)
 
 另计一次完整审计、指纹、Envelope 检查、子树标记和实际精确评分。可信路径按深度直接索引断点，不在每个节点上重跑 `make_breakpoints`，也不对每一维重验整张断点表。
 
-构建工作集估计见 `docs/usi_contract.md`。它不是 RSS。本阶段 RSS = Not Measured。
+构建工作集估计见 `docs/design/usi_contract.md`。它不是 RSS。本阶段 RSS = Not Measured。
 
 ## 17. 与论文实现的差别
 

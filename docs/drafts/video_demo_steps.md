@@ -15,14 +15,14 @@ $env:OPENBLAS_NUM_THREADS='1'
 $env:NUMBA_NUM_THREADS='1'
 ```
 
-4. Open these files in tabs, in this order: `docs/architecture.svg`, `docs/drafts/report.md`, `src/civet/distance.py`, `src/civet/search.py`, `figures/f1_core_latency.png`, `figures/f6_correctness.png`, `figures/f4_index_cost.png`, `figures/f2_scalability.png`, `figures/f3_length_range.png`, `figures/f5_ablation.png`, `figures/f7_distribution.png`, `figures/f8_real_query.png`.
+4. Open these files in tabs, in this order: `docs/design/architecture.svg`, `docs/drafts/report.md`, `src/civet/distance.py`, `src/civet/search.py`, `figures/f1_core_latency.png`, `figures/f6_correctness.png`, `figures/f4_index_cost.png`, `figures/f2_scalability.png`, `figures/f3_length_range.png`, `figures/f5_ablation.png`, `figures/f7_distribution.png`, `figures/f8_real_query.png`.
 
 ## Shot list
 
 | Time | Show | Do | Say |
 |---|---|---|---|
 | 0:00 | Title slide or `README.md` opening | Stay on the citation | Script section 0:00 |
-| 0:20 | `docs/architecture.svg` | Point along the boxes from data to Top-K | Name the four research questions |
+| 0:20 | `docs/design/architecture.svg` | Point along the boxes from data to Top-K | Name the four research questions |
 | 0:45 | `docs/drafts/report.md` distance formulas | Scroll only to the scaling and distance display math | Script section 0:45 |
 | 1:35 | Architecture diagram again | Point at Block, Envelope, and Static USI | Script section 1:35 |
 | 2:35 | `src/civet/search.py` | Show the file header. Do not scroll through a long function | Explain the heap and that formal pruning is off |

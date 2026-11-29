@@ -148,7 +148,7 @@ Envelope 构建的已知工作集估计在原有数组和 key 对象之外，按
 
 ## USI 搜索
 
-`build_index(..., "usi")` 返回 `USIIndex`。`build_flat_index(..., "usi")` 仍拒绝。FlatIndex 配 `method="usi"` 仍拒绝。可信搜索、min-heap、`max_visit`、advisory 优先级和认证剪枝的区别见 `docs/usi_search_contract.md`。
+`build_index(..., "usi")` 返回 `USIIndex`。`build_flat_index(..., "usi")` 仍拒绝。FlatIndex 配 `method="usi"` 仍拒绝。可信搜索、min-heap、`max_visit`、advisory 优先级和认证剪枝的区别见 `docs/design/usi_search_contract.md`。
 
 `check_env_once` 同时服务 flat envelope、USI seed 和 USI refinement。未处理的 Envelope 可以剪除或精确评分。已经单独完成或被节点剪除的 Envelope 直接返回，不重复计数。节点剪除的候选只计入 `pruned_node`。
 

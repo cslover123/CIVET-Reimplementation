@@ -90,4 +90,4 @@ DATA-003 使用 UCI Individual Household Electric Power Consumption 作为 GAP-s
 - 成员 `household_power_consumption.txt` 的解压内容 SHA256 也是本机计算值 `4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7`，132,960,755 字节。
 - 通道 `Global_active_power`，单位 kW。没有使用 pandas、requests 或 ucimlrepo。
 
-Appliances Energy Prediction 只保留解析器和离线夹具，没有下载。它的页面是 https://archive.ics.uci.edu/dataset/374/appliances-energy-prediction ，DOI 是 https://doi.org/10.24432/C5VC8G ，许可同样是 CC BY 4.0。细节见 `docs/real_data.md`。
+Appliances Energy Prediction 只保留解析器和离线夹具，没有下载。它的页面是 https://archive.ics.uci.edu/dataset/374/appliances-energy-prediction ，DOI 是 https://doi.org/10.24432/C5VC8G ，许可同样是 CC BY 4.0。细节见 `docs/design/real_data.md`。

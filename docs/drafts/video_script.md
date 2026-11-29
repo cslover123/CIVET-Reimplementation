@@ -4,7 +4,7 @@ Target spoken length: about 6 minutes 30 seconds to 7 minutes 15 seconds. The dr
 
 ## 0:00–0:45 Opening
 
-On screen: title slide, paper citation, `docs/architecture.svg`.
+On screen: title slide, paper citation, `docs/design/architecture.svg`.
 
 We reimplemented part of CIVET for exact variable-length subsequence matching. The problem is to find the closest pieces of a long series when those pieces can have different lengths. A short query and a longer window can still describe the same shape. Before distances are compared, the query is scaled to the candidate length and both sequences are normalized. Our questions are whether the implementation returns the same matches as exhaustive search, what the compact index costs, how those costs change with data size and length range, and whether autocorrelation changes envelope width and lower-bound tightness.
 

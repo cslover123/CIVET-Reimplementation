@@ -11,9 +11,9 @@ This is a partial functional reimplementation. Production certified pruning is d
 | Section | Start here |
 |---|---|
 | Project overview and implementation scope | This file, then `docs/final_experiment_summary.md` |
-| Quick start and correctness validation | Installation and First run below. Audits: `docs/correctness_audit.md`, `docs/runtime_certification.md` |
+| Quick start and correctness validation | Installation and First run below. Audits: `docs/validation/correctness_audit.md`, `docs/validation/runtime_certification.md` |
 | Technical documentation | `docs/README.md` |
-| Experimental results | `docs/final_experiment_summary.md`, `docs/distribution_study_results.md`, `figures/` |
+| Experimental results | `docs/final_experiment_summary.md`, `docs/experiments/distribution_study_results.md`, `figures/` |
 | Reproducibility and evidence | `CIVET_experiment_evidence.zip` and the Formal experiments section below |
 | Historical development records | `docs/development/` and `docs/drafts/` |
 
@@ -49,7 +49,11 @@ Not supported or not enabled:
 | `data/manifests/` | Dataset identity files |
 | `data/processed/syn_rw/` | Published synthetic prefixes that are small enough to keep |
 | `data/queries/` | Fixed query arrays and workload manifests |
-| `docs/` | Technical index, contracts, result notes, and evidence map |
+| `docs/` | Index, final summary, contributions, and software sources |
+| `docs/design/` | Specification notes, architecture, and index, data, and search contracts |
+| `docs/experiments/` | E2–E6, E9, and E10 result notes |
+| `docs/validation/` | Correctness, numerical, runtime, and resource audits |
+| `docs/reproducibility/` | Release checklist, checkpoint, and evidence map |
 | `docs/development/` | Archived specification, decisions, progress log, and experiment plan |
 | `docs/drafts/` | Historical report, video script, and submission checklist |
 | `figures/` | F1–F8 figures and their provenance |
@@ -139,7 +143,7 @@ Across 18 successful runs there are 1364 query rows and 3540 match rows. Every s
 
 On the E2 core workload the indexed methods are slower than exhaustive at the median. On the later E6 GAP run, envelope and USI query medians are lower than exhaustive, still with zero pruning. The two results are both retained. Envelope and USI logical payloads are smaller than the Block payload; that reduction is not a reduction in process RSS.
 
-The three-seed AR(1) study does not support the expectation that higher autocorrelation would narrow the real envelopes or reduce the number of candidates evaluated. Details are in `docs/distribution_study_results.md`.
+The three-seed AR(1) study does not support the expectation that higher autocorrelation would narrow the real envelopes or reduce the number of candidates evaluated. Details are in `docs/experiments/distribution_study_results.md`.
 
 ## Data, licenses, and references
 

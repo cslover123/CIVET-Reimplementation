@@ -13,8 +13,8 @@ This is a draft checklist for the owner. It is not a claim that the course packa
 - [x] E10 overlap fields distinguish an exact source window from a partial overlap.
 - [x] English `README.md` with the commands that exist in this tree.
 - [x] English report draft: `docs/drafts/report.md`. This is a historical draft, not the final course submission.
-- [x] Evidence map: `docs/report_evidence.md`.
-- [x] Original architecture drawing: `docs/architecture.svg`.
+- [x] Evidence map: `docs/reproducibility/report_evidence.md`.
+- [x] Original architecture drawing: `docs/design/architecture.svg`.
 - [x] Video script and shot list. No recording.
 - [x] Full pytest on `b13d7fd5762976db23b2ee96aabc5af55c417117`: 0 failed, 409 passed, 1 skipped, 1 warning. The skip is WinError 1314. The warning is the deliberate duplicate zip member.
 - [x] Smoke `validate` and `bench` were executed.
@@ -29,7 +29,7 @@ This is a draft checklist for the owner. It is not a claim that the course packa
 - [ ] Repository URL after the owner chooses a host. Do not push until that choice is explicit.
 - [ ] Release commit or tag that matches the submitted tree.
 - [ ] Video URL after a 5–8 minute English recording has been uploaded and opened in a separate browser session.
-- [ ] Confirmation that reviewers can obtain `CIVET_experiment_evidence.zip` and that its SHA256 matches `docs/release_checkpoint.md`.
+- [ ] Confirmation that reviewers can obtain `CIVET_experiment_evidence.zip` and that its SHA256 matches `docs/reproducibility/release_checkpoint.md`.
 
 ## Owner must verify before calling the package final
 

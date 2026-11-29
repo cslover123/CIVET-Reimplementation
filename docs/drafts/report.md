@@ -39,7 +39,7 @@ The local answers are limited to the datasets and the unpruned path described be
 
 ## 4. Technical Design
 
-The implemented flow is shown in `docs/architecture.svg`.
+The implemented flow is shown in `docs/design/architecture.svg`.
 
 Data and manifests identify each series by hash. Query preparation loads a fixed array and records the source window separately from the candidate length range. Distance and UPAA turn a candidate into a normalized shape and a short vector of segment means. Block construction packs legal windows into disjoint rectangles. Envelope grouping sorts those blocks by invSAX and stores a symbolic summary. The static USI is a prefix tree over those summaries. Search maintains a Top-K heap, may visit a seed set, and then refines. The benchmark writes query, build, and match rows and compares every indexed match key with the exhaustive key.
 
@@ -47,7 +47,7 @@ The system is an in-memory Python, NumPy, and Numba program. It is not the autho
 
 | Original CIVET | Our implementation | Evidence | Impact |
 |---|---|---|---|
-| C++ experiments reported in the paper [1] | Python, NumPy, Numba, one worker | `pyproject.toml`, `docs/runtime_certification.md` | Absolute times are not comparable to the paper |
+| C++ experiments reported in the paper [1] | Python, NumPy, Numba, one worker | `pyproject.toml`, `docs/validation/runtime_certification.md` | Absolute times are not comparable to the paper |
 | Author repository build | Not compiled. One public URL returned 404; another tree has no `CMakeLists.txt` matching its README | `docs/sources.md` | Paper-only reimplementation |
 | Dynamic or disk index, as a full system goal | Static in-memory tree | `src/civet/usi.py` | No disk-I/O claim |
 | Safe pruning when the lower bound cannot hold the current Top-K | Pruning code is gated off | `environment_certified()` is false; formal prune fields are 0 | No measured pruning speedup |

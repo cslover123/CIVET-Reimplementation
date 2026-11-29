@@ -1,6 +1,6 @@
 # Manifest 读取约定
 
-本文件补充 `CIVET_PROJECT_SPEC.md` §15.3 的实现细节。它不改变论文定义，也不另立一套数据规范。DATA-001 只读取和验证；下载、拆段和查询生成分别留给 DATA-003 与 DATA-004。
+本文件补充 `docs/development/CIVET_PROJECT_SPEC.md` §15.3 的实现细节。它不改变论文定义，也不另立一套数据规范。DATA-001 只读取和验证；下载、拆段和查询生成分别留给 DATA-003 与 DATA-004。
 
 ## 路径
 

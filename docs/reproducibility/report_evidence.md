@@ -11,7 +11,7 @@ This file maps claims in `docs/drafts/report.md` to local evidence. It is not an
 | Integer UPAA edges and the pair bound | Spec §7.4. Code: `src/civet/upaa.py`, `src/civet/bounds.py` |
 | Block rectangle, envelope group, \(\eta=t/(t+1)\) | Spec §7.5, paper Eqs. 10–16 and 22 as used by the spec. Code: `src/civet/blocks.py`, `src/civet/envelopes.py`, `src/civet/usi.py` |
 | Top-K key and the rule that equal distance does not prune | Spec §7.7. Code: `src/civet/search.py` |
-| Guard \(10^{-8}\) and fail-closed certification | Spec §7.3. `docs/runtime_certification.md`. `environment_certified()` returns false |
+| Guard \(10^{-8}\) and fail-closed certification | Spec §7.3. `docs/validation/runtime_certification.md`. `environment_certified()` returns false |
 | Algorithm 2 absent | Spec §7.6. No search pass implements it |
 
 The report does not copy the paper PDF. Page-level formula checks used the local file recorded in `docs/sources.md` during earlier tasks. This draft does not add new page transcriptions.
