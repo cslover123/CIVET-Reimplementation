@@ -1,0 +1,4 @@
+Member and test-result update: verify romanized names and official major titles, confirm the contribution statement and course AI policy, and replace the remaining deliverable link placeholders with verified URLs before submission.
+Build from this folder with Pandoc and XeLaTeX:
+  pandoc report.md --pdf-engine=xelatex -f markdown+tex_math_dollars -V documentclass=article -V mainfont="DejaVu Serif" -V sansfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" -V linestretch=1.04 -o ../CIVET_report.pdf
+The supplied figures are the corrected figures from the user's experiment package; architecture is a new schematic of the documented local implementation. The source bundle includes derived figures/statistics, not original benchmark run directories.

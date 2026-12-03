@@ -4,12 +4,15 @@ subtitle: "DSC5003 Storing and Retrieving Data | Track 2: Research Paper Replica
 author: "Zhu Jiqing, Fu Xiaoting, Jiang Zhenni, Chen Yuwei, Li Xinyang"
 abstract: |
   This project partially reimplements CIVET for exact variable-length subsequence matching under normalized Euclidean distance. The implementation combines uniform scaling, UPAA features, block and symbolic envelope summaries, a static USI tree, and deterministic Top-K retrieval. Across 18 successful formal runs, all 1,364 query records and 3,540 match records agree with a canonical exhaustive reference. Production pruning remains disabled because runtime certification was incomplete; the experiments do not reproduce the paper's end-to-end speed advantage. On a 5,000-point synthetic series, the envelope payload is 72.1% smaller than the block payload. A paired AR(1) study across three seeds finds that stronger autocorrelation widens real-valued envelopes yet improves offline lower-bound tightness. The results distinguish exactness, index compactness, and bound behavior from actual pruning acceleration.
+
+  **Keywords:** CIVET, Time Series, Variable-Length Subsequence Matching, Compact Indexing, Lower Bounds, Exact Similarity Search, Autocorrelation.
 geometry: margin=21mm
 header-includes:
   - \usepackage{float}
-  - \floatplacement{figure}{htbp}
+  - \floatplacement{figure}{H}
   - \usepackage[section]{placeins}
   - \usepackage{microtype}
+  - \usepackage{needspace}
 fontsize: 10pt
 papersize: a4
 colorlinks: true
@@ -33,7 +36,7 @@ Course: DSC5003 Storing and Retrieving Data. Track 2: Research Paper Replication
 
 ## 2. Contribution Statement
 
-The five members' responsibilities are listed below. Member D is the project owner and lead experimental evaluator. 
+The five members' responsibilities are listed below. Member D is the lead experimental evaluator. 
 
 | Member | Responsibilities |
 |--------------------|------------------------------------------------------------|
@@ -146,6 +149,8 @@ A match key is $(\text{distance},\text{series id},\text{start},\text{length})$, 
 
 The following pseudocode summarizes the actual unpruned USI path (adapted from the implementation of seed search and refinement, rather than copied from Algorithm 1 of [1]). The leaf budget limits only the seed stage.
 
+\Needspace{20\baselineskip}
+
 ```text
 H = empty Top-K max-heap
 F = min-heap containing (0, root)
@@ -246,6 +251,8 @@ The nearest-neighbor distance falls on all three seeds, by 0.366, 0.325, and 0.4
 
 Figure 9 uses the first query in the GAP core manifest, not a query selected after looking at the matches. $K=5$, the length range is [32, 64], and both exhaustive search and USI return the same five keys on both repeats.
 
+\Needspace{10\baselineskip}
+
 | Rank | Start | Length | Distance | Exact source | Overlap points |
 |---:|---:|---:|---:|---|---:|
 | 1 | 278 | 46 | 0.277081 | no | 45 |
@@ -308,8 +315,9 @@ Software used to run the experiments is pinned in `requirements-lock.txt`. The l
 
 | Item | Link |
 |---|---|
-| Repository URL | [Pending verified link] |
-| Final release commit or tag | [Pending verified link] |
-| Video URL | [Pending verified link] |
+| Repository URL | [CIVET GitHub Repository](https://github.com/cslover123/CIVET-Reimplementation) |
+| Final release tag | [v1.0-course-submission](https://github.com/cslover123/CIVET-Reimplementation/tree/v1.0-course-submission) |
+| Presentation video | [DSC5003 - CIVET](https://meeting.tencent.com/crm/2YgVk56o0a) |
 
-Repository and video links will be verified before submission.
+
+The repository contains the implementation, experiment configurations,evaluation evidence, and course deliverables. The recorded Englishpresentation provides an overview of the system, implementation,experimental results, and independent AR(1) autocorrelation study.
