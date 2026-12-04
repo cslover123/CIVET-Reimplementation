@@ -1,6 +1,6 @@
 # Report evidence map
 
-This file maps claims in `docs/drafts/report.md` to local evidence. It is not an extra experimental result. The report file is a historical draft, not the final course submission.
+This map connects [the Final Report](../../report/submission/CIVET_report_final.pdf) and [its source](../../report/submission/source/report.md) to existing experimental and implementation evidence. It does not add experiments. Historical draft claims are superseded.
 
 ## Formulas
 
@@ -14,11 +14,11 @@ This file maps claims in `docs/drafts/report.md` to local evidence. It is not an
 | Guard \(10^{-8}\) and fail-closed certification | Spec §7.3. `docs/validation/runtime_certification.md`. `environment_certified()` returns false |
 | Algorithm 2 absent | Spec §7.6. No search pass implements it |
 
-The report does not copy the paper PDF. Page-level formula checks used the local file recorded in `docs/sources.md` during earlier tasks. This draft does not add new page transcriptions.
+The report does not copy the paper PDF. Page-level formula checks used the local file recorded in `docs/sources.md` during earlier tasks. This map does not add new page transcriptions.
 
 ## Result numbers
 
-All query medians, ranges, ratios, build times, logical bytes, candidate counts, and RSS peaks in the report are taken from `figures/summary_stats.csv`, which `scripts/make_figures.py` computed from `results/formal/*/queries.csv` and `builds.csv`.
+Timing, logical bytes and RSS summaries are in `figures/summary_stats.csv`; E9 offline diagnostics and E10 match coordinates use their separate sources below. The original formal CSVs are in the published evidence archive and the local `results/formal` directory.
 
 | Report topic | Run or file |
 |---|---|
@@ -31,7 +31,8 @@ All query medians, ranges, ratios, build times, logical bytes, candidate counts,
 | E10 | `20261128T181703Z_c7708769_0f746cc3`, `figures/e10_matches.csv` |
 | 1,364 query rows and 3,540 match rows | Count of successful formal rows stated in `docs/final_experiment_summary.md` |
 | Wall clock 1,388.248 s | `results/formal/budget_ledger.json` after E10 |
-| Figures F1–F8 | `figures/provenance.json` |
+| Figures F1–F8 (report Figures 2–9) | `figures/provenance.json`; corresponding report source PDFs are identical to the published figure PDFs |
+| Report Figure 1 | `report/submission/source/figures/architecture.svg` and `architecture.pdf` |
 
 ## Statistic rules
 
@@ -39,6 +40,7 @@ All query medians, ranges, ratios, build times, logical bytes, candidate counts,
 - Overall median ratio and paired-ratio median are different columns in `figures/summary_stats.csv`. The report names which one it uses.
 - Whiskers are min and max, not standard errors or confidence intervals. The figure script sets the error from `median-min` and `max-median`.
 - E2/E3 exploratory p95 is nearest-rank and only stored when there are at least 20 query medians. The report calls it descriptive.
+- Final Report §6.3 uses overall median ratios; E2/E3 result notes also retain paired-ratio medians.
 - E2 indexed methods slower than exhaustive: overall median ratios below 1 in the E2 rows.
 - E6 GAP envelope and USI faster at the median: overall median ratios above 1, while prune fields in the raw query CSV are zero.
 - Envelope and USI byte reductions use \((496000-138464)/496000\) and \((496000-148304)/496000\). The report says these are logical bytes, not RSS.
@@ -46,7 +48,7 @@ All query medians, ranges, ratios, build times, logical bytes, candidate counts,
 
 ## AR(1)
 
-Width, nearest-neighbor distance, and zero-bound fractions come from `results/formal/extension/widths.csv` and `tightness.csv`. The report does not treat 6,000 samples as 6,000 independent trials. Tightness rising while sampled \(D\) stays near 1.41 is the reason the text refuses to call the tightness gain a shrinking denominator.
+Width, nearest-neighbor distance, and zero-bound fractions come from `results/formal/extension/widths.csv` and `tightness.csv`. The report does not treat 6,000 samples as 6,000 independent trials. The median absolute bound rises while the median sampled exact distance stays near 1.41. These aggregate medians support the tightness interpretation but do not establish a sample-wise causal decomposition.
 
 ## Claims the report does not make
 
@@ -55,5 +57,4 @@ Width, nearest-neighbor distance, and zero-bound fractions come from `results/fo
 - No fitted complexity exponent.
 - No comparison of these Python times with the paper's C++ times.
 - No completed optional runs at 50,000 points, 100,000 points, or length range [32, 96].
-- No recorded video and no submitted PDF.
 - Historical 397 passed is dated 2026-11-28 and is not described as the latest full-suite result.

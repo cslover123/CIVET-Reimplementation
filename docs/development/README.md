@@ -1,13 +1,10 @@
 # Development archive
 
-These files are historical development records. They are not current root instructions and they are not the course submission.
+Historical November 2026 records, not current root instructions or the final submission. Plans and checkpoints retain their original status and paths. See the [final report](../../report/submission/CIVET_report_final.pdf) and [current documentation index](../README.md).
 
-The text inside each file is unchanged, including the paths it used when it was written. The current locations are listed in `docs/README.md`.
-
-- `AGENTS.md`: former root agent instructions.
-- `docs/development/CIVET_PROJECT_SPEC.md`: project specification. The notes inside it still use the filename from when it was at the repository root.
-- `progress.md`: stage log.
-- `decisions.md`: decision record, including limitations.
-- `experiment_plan.md`: plan separated from measured runs.
-- `core_freeze_candidate.md`: 2026-11-28 status snapshot. It is not a signed freeze.
-- `core_freeze_candidate.md`: 2026-11-28 status snapshot. It is not a signed freeze.
+- [AGENTS.md](AGENTS.md): former root agent instructions.
+- [Project specification](CIVET_PROJECT_SPEC.md): original design and experimental plan.
+- [Progress](progress.md): dated stage log.
+- [Decisions](decisions.md): dated design decisions.
+- [Experiment plan](experiment_plan.md): historical budget planning, not measured final results.
+- [Core freeze candidate](core_freeze_candidate.md): November 28 snapshot, not a signed freeze.

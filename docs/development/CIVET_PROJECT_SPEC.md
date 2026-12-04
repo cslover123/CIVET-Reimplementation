@@ -1,5 +1,7 @@
 # CIVET Paper Replication — Project Specification, Implementation Plan and Experimental Protocol
 
+> Historical development record (November 2026). Status, plans, and paths are preserved as recorded; not current release instructions. See the [Final Report](../../report/submission/CIVET_report_final.pdf) and [current documentation index](../README.md).
+
 > Storing and Retrieving Data · Track 2 · v1.0 · 2026-11-25
 >
 > **Correctness First, Reproducibility Second, Performance Third, Novelty Fourth.**

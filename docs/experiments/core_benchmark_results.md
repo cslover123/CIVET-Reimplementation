@@ -1,10 +1,10 @@
 # E2 / E3 实际结果
 
-这些数字来自 `results/formal` 里的四次正式 run。查询时间先对同一条查询的 3 次重复取中位数，再对 20 条不同查询汇总。Speedup = exhaustive 中位数 / indexed 中位数，按查询配对后再取 20 条的中位数。小于 1 表示这次实际更慢。
+这些数字来自 `results/formal` 里的四次正式 run。查询时间先对同一条查询的 3 次重复取中位数，再对 20 条不同查询汇总。区分两种比值：`overall_median_ratio` 为 exhaustive 与 indexed 的跨查询中位数之比；`paired_ratio_median` 为每条查询的重复中位数之比，再跨查询取中位数。两者均小于 1 表示相应统计口径下 indexed 较慢。Final Report §6.3 使用前者。
 
 Git commit 是 `96505de01cafc7e00123e9df540972a986b4bb61`。源码树 SHA256 是 `e937c8b0f3441a417f49faa0d6b2750a49e3b845ab158e3297a147bcfb01158b`。四组 `aggregate_usable=true`。`runtime_certified_at_start=false`。生产剪枝状态是 `DISABLED_UNCERTIFIED_ENVIRONMENT`。五个 pruned 字段和 `pruned_total` 都是 0。C=163449，成功查询的 `exact_evaluated=163449`，`is_exact=true`。
 
-没有独立组员复核。Review Mode = SINGLE_OWNER。
+该正式运行 checkpoint 的审批记录为 `SINGLE_OWNER`，独立复核状态为 `NOT_PERFORMED`。
 
 ## 运行
 
@@ -29,7 +29,16 @@ E3 的 240 个 rank-1 记录与同一 dataset、同一 query 的 E2 exhaustive T
 | E3 SYN，K=10 | 363.62；均值 363.54；335.15–400.23 |  | 596.66；均值 596.45；568.10–638.28 |
 | E3 GAP，K=10 | 412.11；均值 409.73；261.41–497.43 |  | 630.45；均值 631.12；584.93–682.07 |
 
-E2 SYN 的 speedup 中位数：envelope 0.745，usi 0.716。E2 GAP：envelope 0.792，usi 0.759。E3 SYN 的 usi 是 0.603，E3 GAP 的 usi 是 0.643。E2 GAP 有个别查询的比值略高于 1，20 条的中位数仍低于 1。
+E2 SYN 的 paired-ratio median：envelope 0.745，usi 0.716。E2 GAP：envelope 0.792，usi 0.759。E3 SYN 的 usi 是 0.603，E3 GAP 的 usi 是 0.643。E2 GAP 有个别查询的比值略高于 1，20 条的中位数仍低于 1。
+
+Final Report 使用的 overall median ratio：
+
+| Run | Envelope | USI |
+|---|---:|---:|
+| E2 SYN | 0.744 | 0.738 |
+| E2 GAP | 0.786 | 0.815 |
+| E3 SYN | — | 0.609 |
+| E3 GAP | — | 0.654 |
 
 K=10 中位数相对同数据集 E2 K=1 中位数：SYN exhaustive 1.79 倍，SYN usi 2.17 倍，GAP exhaustive 2.08 倍，GAP usi 2.59 倍。K=1 没有重跑。
 
@@ -48,7 +57,9 @@ Exhaustive 的三次 `build_ms` 都是 0，`index_bytes` 为空。Envelope 和 U
 
 RSS 是 worker sampled peak，不是逻辑索引字节。USI 的 seed exact 中位数，按查询的三次重复再取中位数：E2/E3 SYN 都是 19964，范围 17224–31704；GAP 都是 23261.5，范围 16776–39911。对应 refinement 中位数：SYN 143485，GAP 140187.5。二者相加等于 163449。
 
-## 预算
+## 历史预算快照（E2/E3 结束时）
+
+最终累计预算见 [final experiment summary](../final_experiment_summary.md)，下列数字不是最终剩余预算。
 
 `results/formal/budget_ledger.json` 记录已消耗 475.5 秒。总预算 14400 秒，剩余 13924.5 秒。E6、EXT-001 最低矩阵和 E10 的 701 秒预留还没有释放。
 

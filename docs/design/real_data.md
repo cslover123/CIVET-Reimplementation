@@ -117,7 +117,7 @@ data/manifests/gap_uci-9f84b46ade8a-c4ff66779994.json
 
 N=5000 的唯一片段是 N=20000 和 N=50000 第一条片段的前 5000 点。N=20000 的前两条片段与 N=50000 的前两条完全相同。N=20000 的第三条 278 点是 N=50000 第三条 22106 点的前缀。`series_id` 保持 1、2、3。
 
-`seed` 为 null，因为这不是随机抽样。`parser_git_commit` 为 null，因为仓库还没有 HEAD。parser 源码 SHA256 是 `0bb242cf4d36f1049c60188c81f3325be86e9609118ac35ad22b208137dc733a`。version 由压缩包哈希前缀和 parser 配置哈希前缀组成。配置包含 schema、通道、间隔、时间格式、缺失政策、时间异常政策、请求点数、实际点数、float64、parser 源码、NumPy 1.26.4 和 Python 3.11.9。
+`seed` 为 null，因为这不是随机抽样。`parser_git_commit` 为 null，因为生成这一版 manifest 时尚无 Git HEAD；这是历史 provenance，不是当前仓库状态。parser 源码 SHA256 是 `0bb242cf4d36f1049c60188c81f3325be86e9609118ac35ad22b208137dc733a`。version 由压缩包哈希前缀和 parser 配置哈希前缀组成。配置包含 schema、通道、间隔、时间格式、缺失政策、时间异常政策、请求点数、实际点数、float64、parser 源码、NumPy 1.26.4 和 Python 3.11.9。
 
 三个 manifest 都已由 `load_store` 读入。文件哈希、聚合哈希、点数和候选数一致。第二次 prepare 三个规模都是 `status=reused`。
 

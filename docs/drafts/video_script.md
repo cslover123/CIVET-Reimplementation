@@ -1,5 +1,7 @@
 # English video script
 
+> Superseded historical draft. Do not use its placeholders, recording status or submission instructions as current facts. The [Final Report](../../report/submission/CIVET_report_final.pdf) and [final slides](../../report/submission/CIVET_presentation.pptx) supersede it.
+
 Target spoken length: about 6 minutes 30 seconds to 7 minutes 15 seconds. The draft below is about 860 words. The owner should time a real read-through before recording. This file is a script only. No video has been recorded.
 
 ## 0:00–0:45 Opening

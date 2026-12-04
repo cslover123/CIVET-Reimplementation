@@ -1,5 +1,7 @@
 # EXP-002 实验计划
 
+> Historical development record (November 2026). Status, plans, and paths are preserved as recorded; not current release instructions. See the [Final Report](../../report/submission/CIVET_report_final.pdf) and [current documentation index](../README.md).
+
 本文件把 E1 实测和后续规划分开。`results/pilot/budget_plan.json` 是同一份规划的机器可读副本。按候选数做的线性外推只用于排期，不是性能结论。
 
 正式 core 没有运行。Formal Experiment Readiness = NOT_READY。Formal Core = NOT_STARTED。下面的命令在负责人完成门槛之前不能执行，也不能把 pilot 目录改名或复制成 `results/formal`。

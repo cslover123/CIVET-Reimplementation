@@ -1,5 +1,7 @@
 # Flat exact search 契约
 
+> 本文记录 SEARCH-001 的 flat 路径；SEARCH-002 的统一构建和 USI 检索见 [usi_search_contract.md](usi_search_contract.md)。以下“以后”或“暂定”描述属于当时的实现阶段，不表示最终版本不支持 USI。
+
 本文件记录 SEARCH-001 的暂定工程接口。它不是 API 冻结，也不是 USI 或 Algorithm 2。
 
 ## 公共入口

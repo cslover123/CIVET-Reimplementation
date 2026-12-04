@@ -49,6 +49,8 @@ E6 使用 checkpoint `1634b710ff41bc549937db09b0db4c0f862c4051`，源码树 SHA2
 
 SYN 的 exhaustive 查询中位数是 425.8 毫秒，10 条查询的范围是 133.8 到 467.5 毫秒。这个范围说明该次运行的查询耗时不稳定，比值范围也随之变宽。GAP 上 envelope 和 usi 的中位数比值高于 1，block 的 10 条查询比值都低于 1。
 
+Final Report §6.5 uses the ratio of overall query medians, not the median of paired per-query ratios above. Overall median ratios for Envelope and USI are 1.107 and 1.020 (SYN), and 1.463 and 1.514 (GAP). USI on SYN illustrates the distinction: the paired-ratio median is 0.971, although the overall median ratio is 1.020. No formal candidates were pruned.
+
 ## 构建、索引和 RSS
 
 `index_bytes` 按 harness 原值记录。exhaustive 的单元格为空，因为它没有持久索引，构建时间是真实的 0。pair 的索引字节是真实的 0。

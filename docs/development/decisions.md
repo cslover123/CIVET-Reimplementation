@@ -1,5 +1,7 @@
 # 设计决策
 
+> Historical development record (November 2026). Status, plans, and paths are preserved as recorded; not current release instructions. See the [Final Report](../../report/submission/CIVET_report_final.pdf) and [current documentation index](../README.md).
+
 这里只记录 Project Initialization 中已经发生的选择。标成“待确认”的条目还没有人工批准；在批准前不把它当成可以继续扩大实现的授权。数学定义没有改。
 
 ## ADR-ENV-001 安装 Python 3.11.9，不改依赖 pin

@@ -1,6 +1,6 @@
 # Local release checkpoint
 
-Date: 2026-11-29. This is a local checkpoint. No remote repository was created and nothing was pushed.
+Date: 2026-11-29. This is a historical local checkpoint, before the later public course release. Statements about tests, local approval and publishing describe that date.
 
 ## Tests
 
@@ -49,7 +49,7 @@ The Git commit metadata contains an author email. A public remote would show tha
 
 ## GitHub
 
-This 2026-11-29 checkpoint is not a course submission. Member names, the course identifier, and the video URL are still blank. The paragraph above describes that checkpoint. A public remote was created later by the owner.
+This November 29 checkpoint predates the final course deliverables. The later [Final Report](../../report/submission/CIVET_report_final.pdf) identifies DSC5003, team members, the public repository, release tag and presentation video. The test and experiment identities above remain historical and unchanged.
 
 ## Commit roles
 

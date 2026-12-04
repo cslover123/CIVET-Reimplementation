@@ -1,5 +1,7 @@
 # Submission checklist
 
+> Superseded historical draft. Do not use its placeholders, recording status or submission instructions as current facts. The [Final Report](../../report/submission/CIVET_report_final.pdf) and [final slides](../../report/submission/CIVET_presentation.pptx) supersede it.
+
 This is a draft checklist for the owner. It is not a claim that the course package has been submitted.
 
 ## Done in this repository

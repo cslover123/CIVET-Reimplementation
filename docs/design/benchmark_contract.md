@@ -50,12 +50,6 @@ repeat 按方法列表轮换。本阶段不聚合正式统计。
 
 ## 正式结果发布前置条件
 
-写入 `results/formal` 之前需要同时满足：
+本节的旧 EXP-001 状态已经被后续实验放行规则取代。当前规则以 [formal release checklist](../reproducibility/formal_release_checklist.md) 为准：稳定 Git checkpoint、源码树/lock/config 哈希核对、E0/E1 测量前提、负责人接受 `FUNCTIONAL_NO_PRUNING`，以及 `INDEPENDENT_REVIEW` 或真实记录的 `SINGLE_OWNER` 审批模式。模板不能授权正式运行。
 
-- harness 的 P0 修复和测试通过，E0 回归通过，两个数据集的 E1 5k 校准通过。这只满足测量前提。
-- 有稳定 Git checkpoint，并核对 clean 或 dirty。当前没有 HEAD，源码树哈希不是 commit。
-- 组员复核完成。当前 Human Review 是 PENDING，API Freeze 是 `NOT_FROZEN`。
-- 项目负责人明确接受 `FUNCTIONAL_NO_PRUNING` 作为本次实验范围。当前没有这份接受记录。
-- 结果明确声明 Runtime Certification = PENDING，生产剪枝实际为零。
-
-`formal_release_status()` 根据 Git、源码树、lock、配置哈希和 `docs/formal_release_approval.json` 计算。模板和测试夹具不能打开本仓库的正式目录。当前没有 HEAD，也没有批准记录，所以结果仍是 `ready=false`。EXP-002 的 pilot 写在 `results/pilot`。正式 core 是 `NOT_STARTED`。正式实验准备状态不是 READY。
+已完成的 18 次正式运行由对应历史 checkpoint 的批准记录支持，独立人工复核在这些记录中为 `NOT_PERFORMED`，运行环境认证仍为 `PENDING`。这不代表当前 checkout 的门禁状态为 ready，也不许可生产剪枝。当前状态必须实时由 `formal_release_status()` 计算。见 [final summary](../final_experiment_summary.md)。

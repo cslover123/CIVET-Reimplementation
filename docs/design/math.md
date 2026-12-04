@@ -1,5 +1,7 @@
 # CIVET 数学核查笔记
 
+> PAPER-001 的历史数学核查与后续追加推导。§19–21 中的实现状态和待办属于当时的快照；最终功能范围见 [Final Report §§4–5](../../report/submission/CIVET_report_final.pdf)。Block、Envelope、静态 USI 和 exact Top-K 已实现；运行认证未完成，生产剪枝关闭。
+
 本文件是 PAPER-001 的阅读和手算记录。它服从 `docs/development/CIVET_PROJECT_SPEC.md`，不构成第二份规范。实现任务仍以规范中的公式、接口和任务卡为准。
 
 证据标签：[P] 本次从本地论文读到；[V] 本次从外部资源读到；[D] 规范已有设计决定；[H] 待实验的假设；[U] 未能核实。期刊页码按 PDF 页脚。PDF 第 1 页对应期刊第 2123 页。

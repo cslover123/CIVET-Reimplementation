@@ -1,5 +1,7 @@
 # Partial Functional Reimplementation and Evaluation of CIVET for Variable-Length Time-Series Subsequence Matching
 
+> Superseded historical draft. Do not use its placeholders, recording status or submission instructions as current facts. The [Final Report](../../report/submission/CIVET_report_final.pdf) and [final slides](../../report/submission/CIVET_presentation.pptx) supersede it.
+
 Draft for course review. This is not the submitted PDF. Names, the course identifier, repository URL, and video URL are intentionally blank.
 
 ## 1. Group Information

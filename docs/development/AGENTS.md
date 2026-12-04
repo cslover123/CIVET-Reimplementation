@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> Historical development record (November 2026). Status, plans, and paths are preserved as recorded; not current release instructions. See the [Final Report](../../report/submission/CIVET_report_final.pdf) and [current documentation index](../README.md).
+
 本文件是给编码代理的短规则。数学定义、接口、任务和实验协议以仓库根目录的 `CIVET_PROJECT_SPEC.md` 为唯一规范。两者冲突时以规范为准，并先记入 `docs/decisions.md`，不得静默改代码。
 
 优先级：Correctness First, Reproducibility Second, Performance Third, Novelty Fourth.

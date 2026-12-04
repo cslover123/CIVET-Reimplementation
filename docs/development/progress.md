@@ -1,5 +1,7 @@
 # 进度
 
+> Historical development record (November 2026). Status, plans, and paths are preserved as recorded; not current release instructions. See the [Final Report](../../report/submission/CIVET_report_final.pdf) and [current documentation index](../README.md).
+
 记录日期：2026-11-26。Git Commit: Not available — no initial commit yet.
 
 ## 状态

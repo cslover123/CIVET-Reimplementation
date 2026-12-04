@@ -1,6 +1,6 @@
 # 静态 USI 契约
 
-本文件描述 INDEX-004 的内存树。它是 iSAX 风格的静态 bulk 构建，不是论文中的动态插入或磁盘 USI。节点下界已经计算，节点剪枝和 Algorithm 1 还没有实现。`exact_search(method="usi")` 继续拒绝。
+本文件描述 INDEX-004 的内存树。它是 iSAX 风格的静态 bulk 构建，不是论文中的动态插入或磁盘 USI。INDEX-004 当时只实现了节点下界和树结构。后续 SEARCH-002 已实现静态 USI 的 Algorithm 1 适配、seed 与 exact refinement，见 [USI 搜索契约](usi_search_contract.md)。条件节点剪枝代码存在，但生产认证剪枝始终关闭。
 
 ## 公共接口
 

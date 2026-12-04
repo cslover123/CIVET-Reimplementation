@@ -1,5 +1,7 @@
 # P0 Core Freeze Candidate
 
+> Historical development record (November 2026). Status, plans, and paths are preserved as recorded; not current release instructions. See the [Final Report](../../report/submission/CIVET_report_final.pdf) and [current documentation index](../README.md).
+
 日期：2026-11-28。这不是 freeze tag，也没有人工签字。
 
 ```text

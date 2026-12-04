@@ -101,7 +101,11 @@ rho=0.95 减 rho=0，三个 seed 的差值：
 - 紧致度样本：`results/formal/extension/tightness.csv`，SHA256 `f95f737872571fd874b9a01a076c025111be06865da80f3486e80fad4cc9e89f`
 - 各组 `queries.csv`、`builds.csv`、`matches.csv`、`environment.json` 位于上表六个 run 目录。
 
-`results/formal` 不进入 Git。本阶段没有绘图。
+`results/formal` 不进入 Git。本阶段尚未绘图；最终图为 [F7 / Final Report Figure 8](../../figures/f7_distribution.pdf)。
+
+## Final report interpretation (§6.6)
+
+On the fixed offline samples, the median absolute bound rises from zero to 0.319, 0.281 and 0.313 for seeds 101–103. The median sampled canonical distance stays near 1.41 (paired changes approximately −0.001, −0.011 and +0.014). The median nearest-neighbor distance is a different statistic. The aggregate medians support improved tightness and do not establish a sample-wise causal decomposition. Formal E9 evaluates every candidate; this is not a measured pruning benefit.
 
 ## Methodology and limitations
 

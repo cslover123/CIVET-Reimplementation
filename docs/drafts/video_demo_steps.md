@@ -1,5 +1,7 @@
 # Video recording steps
 
+> Superseded historical draft. Do not use its placeholders, recording status or submission instructions as current facts. The [Final Report](../../report/submission/CIVET_report_final.pdf) and [final slides](../../report/submission/CIVET_presentation.pptx) supersede it.
+
 Do not record a formal benchmark. The smoke command below is the only live run. If the machine is busy, play a previously saved smoke terminal and say that the clip was recorded earlier. Do not type a result that the command did not print.
 
 ## Before recording
